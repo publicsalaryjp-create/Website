@@ -1,7 +1,7 @@
 /**
  * simple-mode.js
  * 「かんたんモード」用のフォーム制御・計算ロジック。
- * 詳細モード（js/app.js, js/form-controls.js）とは入力状態を独立させており、
+ * 本格計算モード（js/app.js, js/form-controls.js）とは入力状態を独立させており、
  * 「役職・年齢の目安」で選んだ代表的な役職に応じた俸給表・級・号俸・職員区分・
  * 俸給の特別調整額を自動で適用する（SIMPLE_ROLE_LEVELS参照）。住居手当はなしと仮定する
  * （本府省業務調整手当は「役職・年齢の目安」で本府省の役職を選んだ場合のみ加算。勤務地は問わない）。
@@ -13,9 +13,9 @@
  * simple-result-table-diff-header, simple-result-table-amount-header。結果の描画先id
  * （simple-r-base〜simple-r-annual-hero）は
  * js/form-controls.jsのrenderSalaryResult()・SALARY_RESULT_ID_SUFFIXESが前提にする
- * 詳細モードと共通の命名規則（"simple-r-"+項目名）に従う。
+ * 本格計算モードと共通の命名規則（"simple-r-"+項目名）に従う。
  * 俸給表バージョン（CURRENT_VINTAGE_KEY）はページ全体で共有するデータのため、
- * js/app.js（詳細モード）と相互に同期する（syncDetailedFormAfterVintageChange /
+ * js/app.js（本格計算モード）と相互に同期する（syncDetailedFormAfterVintageChange /
  * syncSimpleFormAfterVintageChange）。
  */
 
@@ -133,7 +133,7 @@ function syncSimpleFormAfterVintageChange() {
 
 /**
  * かんたんモードの俸給表バージョンのラジオボタンの変更を受けて、全モード共通のバージョン
- * （CURRENT_VINTAGE_KEY）を切り替える。詳細モード側の選択状態・注記・計算結果も合わせて同期する
+ * （CURRENT_VINTAGE_KEY）を切り替える。本格計算モード側の選択状態・注記・計算結果も合わせて同期する
  * （js/app.jsのhandleVintageChangeと対になる処理）。
  */
 async function handleSimpleVintageChange(e) {
@@ -151,7 +151,7 @@ async function handleSimpleVintageChange(e) {
   recalculate();
 }
 
-// 都道府県→市区町村→支給割合の入力ロジックは詳細モードと共通（js/form-controls.jsの
+// 都道府県→市区町村→支給割合の入力ロジックは本格計算モードと共通（js/form-controls.jsの
 // createRegionalAllowanceController参照）。かんたんモードは支給割合を直接選ぶ手段がないため、
 // 市区町村の選択を解除したら支給割合を0にリセットする（resetRateOnClear: true）。
 const simpleRegionalAllowance = createRegionalAllowanceController({

@@ -311,10 +311,10 @@ function recalculate() {
 // ---------------------------------------------------------------------------
 
 /**
- * 俸給表バージョンの切替（CURRENT_VINTAGE_KEYの変更）を受けて、詳細モードの表示・選択肢を
+ * 俸給表バージョンの切替（CURRENT_VINTAGE_KEYの変更）を受けて、本格計算モードの表示・選択肢を
  * 作り直す。かんたんモード側での切替（js/simple-mode.jsのhandleSimpleVintageChange）からも呼ぶため、
  * 独立した関数にしている。呼び出し側で再計算（recalculate()）まで行うこと
- * （詳細モード自身のラジオ操作ではwireCommonFormEvents()側が自動で呼ぶため、ここでは呼ばない）。
+ * （本格計算モード自身のラジオ操作ではwireCommonFormEvents()側が自動で呼ぶため、ここでは呼ばない）。
  */
 function syncDetailedFormAfterVintageChange() {
   populateVintageOptions("salary-vintage-group", "salary-vintage");
@@ -651,7 +651,7 @@ function initModeTabs() {
 }
 
 /**
- * localStorageに保存された俸給表バージョンの選択（詳細モード・かんたんモードいずれかの
+ * localStorageに保存された俸給表バージョンの選択（本格計算モード・かんたんモードいずれかの
  * ラジオ）をCURRENT_VINTAGE_KEYに反映する。populateVintageOptions()等でフォームを初期化する
  * 前に呼ぶ必要がある。復元後にラジオのchecked属性だけを書き換えても（applySavedFormValues）
  * 実際のデータ切替（switchVintage）は伴わないため、ここで先にCURRENT_VINTAGE_KEYを正しい値に

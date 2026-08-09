@@ -88,7 +88,7 @@ function radioValue(name) {
 /**
  * 俸給表のバージョン（現行／人事院勧告後等）選択用のラジオボタン群（groupId、name=radioName）に
  * 選択肢を生成する。俸給表バージョンはSALARY_CATALOG・CURRENT_VINTAGE_KEYというページ全体で
- * 共有する1つのデータに対する切替のため、詳細モード・かんたんモードの両方に同じ選択肢を表示できるよう
+ * 共有する1つのデータに対する切替のため、本格計算モード・かんたんモードの両方に同じ選択肢を表示できるよう
  * id指定だけで使い回せるようにしている（詳細は js/data.js の switchVintage() 参照）。
  */
 function populateVintageOptions(groupId, radioName) {
@@ -245,7 +245,7 @@ function populateRegionalRateOptions() {
 
 /**
  * 地域手当の「都道府県→市区町村→支給割合」の入力を制御するコントローラを作る。
- * 詳細モード（regional-*）・かんたんモード（simple-regional-*）のように、同じ地域データ
+ * 本格計算モード（regional-*）・かんたんモード（simple-regional-*）のように、同じ地域データ
  * （REGIONAL_ALLOWANCE_LOCATIONS）を使うが要素idの異なるフォームが複数存在するため、
  * id指定だけで使い回せるようにしている。
  *
@@ -256,7 +256,7 @@ function populateRegionalRateOptions() {
  *   .value に0〜0.2の数値文字列を保持していればよい）
  * @param {string} [ids.rateStatus] 「設定された支給割合: X%」を表示するヒント要素のid（省略時は更新しない）
  * @param {boolean} [ids.resetRateOnClear] 市区町村の選択を解除したときに支給割合を0にリセットするか
- *   （詳細モードは「支給割合を直接選ぶ」への切替を妨げないようfalse、かんたんモードは
+ *   （本格計算モードは「支給割合を直接選ぶ」への切替を妨げないようfalse、かんたんモードは
  *   地域選択以外に支給割合を設定する手段がないためtrueにする）
  */
 function createRegionalAllowanceController(ids) {
@@ -588,7 +588,7 @@ function readCommonInput() {
 }
 
 // calculateSalary() の結果の項目名 → id接尾辞（"r-"や"simple-r-"等のidプレフィックスの後に続く部分）。
-// 詳細モード・かんたんモードの両方で同じ内訳表示にできるよう、renderSalaryResult()で共通利用する。
+// 本格計算モード・かんたんモードの両方で同じ内訳表示にできるよう、renderSalaryResult()で共通利用する。
 const SALARY_RESULT_ID_SUFFIXES = {
   base: "baseSalary",
   regional: "regionalAllowance",
@@ -609,7 +609,7 @@ const SALARY_RESULT_ID_SUFFIXES = {
 };
 
 /**
- * calculateSalary() の全項目（俸給〜年収）を、指定したidプレフィックス（詳細モードは"r-"、
+ * calculateSalary() の全項目（俸給〜年収）を、指定したidプレフィックス（本格計算モードは"r-"、
  * かんたんモードは"simple-r-"）を持つ一連の要素に描画する。両モードで同じ内訳表示にできるよう
  * 共通化している。baselineResultを渡すと、各項目に「現行（勧告前）」との差額も併記する
  * （人事院勧告反映後バージョンを選んでいる場合のみ。js/data.jsのhasVintageComparison参照）。

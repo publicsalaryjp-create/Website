@@ -68,7 +68,8 @@ html {
   font-size: 1.35rem;
 }
 
-.section-heading p {
+.section-heading p,
+.section-heading ul {
   margin: 0;
   font-size: 0.9rem;
 }
