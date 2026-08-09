@@ -151,24 +151,24 @@
 }
 
 /* ダークネイビー × ゴールドテーマ: 手当解説 */
-body .toc {
+html.theme-luxe body .toc {
   border-color: rgba(201, 168, 95, 0.32);
   background: linear-gradient(145deg, rgba(54, 47, 29, 0.78), rgba(15, 29, 40, 0.92));
 }
 
-body .toc-heading,
-body .toc a,
-body .allowance-section h2,
-body .allowances-links .footer-heading {
+html.theme-luxe body .toc-heading,
+html.theme-luxe body .toc a,
+html.theme-luxe body .allowance-section h2,
+html.theme-luxe body .allowances-links .footer-heading {
   color: #e8cf8c;
 }
 
-body .info-table thead th {
+html.theme-luxe body .info-table thead th {
   background: rgba(201, 168, 95, 0.1);
   color: #e2d7b9;
 }
 
-body .info-table th,
-body .info-table td {
+html.theme-luxe body .info-table th,
+html.theme-luxe body .info-table td {
   border-color: #2b3c4b;
 }

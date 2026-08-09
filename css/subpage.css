@@ -121,12 +121,12 @@ html {
 }
 
 /* ダークネイビー × ゴールドテーマ: 読み物・補助ツール共通 */
-body .breadcrumb a,
-body .section-heading h2 {
+html.theme-luxe body .breadcrumb a,
+html.theme-luxe body .section-heading h2 {
   color: #e8cf8c;
 }
 
-body .back-to-top a {
+html.theme-luxe body .back-to-top a {
   border: 1px solid #e2c471;
   background: linear-gradient(145deg, #8d7338, #d9bb6c 48%, #735c2d);
   color: #211a0c;
