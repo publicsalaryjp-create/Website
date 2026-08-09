@@ -1376,6 +1376,12 @@ body .step-btn:hover {
   background: linear-gradient(180deg, #3c4b55, #1d2c38);
 }
 
+body #grade-field .counter-input,
+body .counter-input:has(#step) {
+  justify-content: center;
+}
+
+body #grade,
 body #step {
   flex: 0 0 82px;
   width: 82px;
@@ -1481,6 +1487,7 @@ body .site-footer a {
     border-radius: 15px;
   }
 
+  body #grade,
   body #step {
     flex-basis: 72px;
     width: 72px;
