@@ -32,11 +32,11 @@ const SIMPLE_ROLE_LEVELS = [
   { key: "chief50", label: "本府省 50歳 課長", tableKey: "administrative_1", grade: 9, step: 4, specialAdjustmentCategory: "type1", staffType: "senior_manager", isMainMinistry: true },
   { key: "bureauChief", label: "本府省 局長", tableKey: "designated", grade: null, step: 4, specialAdjustmentCategory: null, staffType: "designated", isMainMinistry: true },
   { key: "viceMinister", label: "本府省 事務次官", tableKey: "designated", grade: null, step: 8, specialAdjustmentCategory: null, staffType: "designated", isMainMinistry: true },
-  { key: "kankuClerk18", label: "管区 18歳 係員", tableKey: "administrative_1", grade: 1, step: 5, specialAdjustmentCategory: null, staffType: "general" },
-  { key: "kankuClerk22", label: "管区 22歳 係員", tableKey: "administrative_1", grade: 1, step: 25, specialAdjustmentCategory: null, staffType: "general" },
-  { key: "kankuSupervisor35", label: "管区 35歳 係長", tableKey: "administrative_1", grade: 3, step: 24, specialAdjustmentCategory: null, staffType: "general" },
-  { key: "kankuSupervisor40", label: "管区 40歳 係長", tableKey: "administrative_1", grade: 3, step: 40, specialAdjustmentCategory: null, staffType: "general" },
-  { key: "kankuChief50", label: "管区 50歳 課長", tableKey: "administrative_1", grade: 4, step: 58, specialAdjustmentCategory: "type5", staffType: "senior_manager" },
+  { key: "kankuClerk18", label: "地方機関 18歳 係員", tableKey: "administrative_1", grade: 1, step: 5, specialAdjustmentCategory: null, staffType: "general" },
+  { key: "kankuClerk22", label: "地方機関 22歳 係員", tableKey: "administrative_1", grade: 1, step: 25, specialAdjustmentCategory: null, staffType: "general" },
+  { key: "kankuSupervisor35", label: "地方機関 35歳 係長", tableKey: "administrative_1", grade: 3, step: 24, specialAdjustmentCategory: null, staffType: "general" },
+  { key: "kankuSupervisor40", label: "地方機関 40歳 係長", tableKey: "administrative_1", grade: 3, step: 40, specialAdjustmentCategory: null, staffType: "general" },
+  { key: "kankuChief50", label: "地方機関 50歳 課長", tableKey: "administrative_1", grade: 4, step: 58, specialAdjustmentCategory: "type5", staffType: "senior_manager" },
 ];
 
 // 本府省業務調整手当（本省手当）は東京都特別区（霞が関等）勤務の場合のみ自動加算する。
@@ -74,7 +74,7 @@ function isSimpleHonshoEligible() {
 
 /**
  * 選択中の役職が本府省勤務（SIMPLE_ROLE_LEVELSのisMainMinistry）の場合、勤務地を東京都特別区に
- * 自動設定する。管区など本府省以外の役職では、前に選んでいた役職の勤務地が残らないよう
+ * 自動設定する。地方機関など本府省以外の役職では、前に選んでいた役職の勤務地が残らないよう
  * 都道府県・市区町村の選択を解除する（未選択に戻すと地域手当は0円になる。resetRateOnClear参照）。
  */
 function applySimpleRoleLocationDefault() {
