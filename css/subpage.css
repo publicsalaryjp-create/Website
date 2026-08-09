@@ -119,3 +119,16 @@ html {
     font-size: 0.78rem;
   }
 }
+
+/* ダークネイビー × ゴールドテーマ: 読み物・補助ツール共通 */
+body .breadcrumb a,
+body .section-heading h2 {
+  color: #e8cf8c;
+}
+
+body .back-to-top a {
+  border: 1px solid #e2c471;
+  background: linear-gradient(145deg, #8d7338, #d9bb6c 48%, #735c2d);
+  color: #211a0c;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
