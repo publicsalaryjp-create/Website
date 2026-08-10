@@ -1,5 +1,5 @@
 .about-layout {
-  --subpage-max-width: 760px;
+  --subpage-max-width: 730px;
 }
 
 .content-section {
@@ -7,9 +7,7 @@
 }
 
 .content-section h2 {
-  margin: 0 0 12px;
   color: var(--color-text);
-  font-size: 1.25rem;
 }
 
 .content-section p {

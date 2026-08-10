@@ -9,7 +9,8 @@ html {
 }
 
 .breadcrumb {
-  margin-bottom: -6px;
+  width: min(100% - 48px, var(--subpage-max-width, 730px));
+  margin: 16px auto 0;
   color: var(--color-muted);
   font-size: 0.875rem;
 }
@@ -49,29 +50,36 @@ html {
   color: var(--color-muted);
 }
 
+/* グリッドのgapで等間隔に並べると、見出しの前後で余白の強弱がつけられない。
+   ブロックレイアウトにして、縦のリズムは見出しのマージンに任せる。 */
 .subpage-layout {
-  width: min(100% - 32px, var(--subpage-max-width, 680px));
-  margin: 28px auto 20px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--subpage-gap, 18px);
-  align-items: start;
+  width: min(100% - 48px, var(--subpage-max-width, 730px));
+  margin: 0 auto 96px;
+  display: block;
 }
 
 .section-heading {
   margin-bottom: 0;
 }
 
-.section-heading h2 {
-  margin: 5px 0 6px;
-  color: var(--color-text);
-  font-size: 1.375rem;
+/* 各ページの先頭に置く見出しはそのページの表題にあたるため、
+   セクション見出し（H2相当）より一段大きくして階層を明示する。
+   デジタル庁サイトの本文ページも、表題の上に大きく余白を取っている。 */
+.subpage-layout > .section-heading:first-of-type > h2 {
+  margin-top: 40px;
+  font-size: var(--font-size-h1);
+  line-height: 1.4;
+}
+
+@media (min-width: 48rem) {
+  .subpage-layout > .section-heading:first-of-type > h2 {
+    margin-top: 64px;
+  }
 }
 
 .section-heading p,
 .section-heading ul {
-  margin: 0;
-  font-size: 1rem;
+  margin: var(--space-block) 0 0;
 }
 
 .compact-footer {

@@ -85,9 +85,73 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* DADSの見出しは字間0（本文の0.02emより詰める）。 */
+/* ---------------------------------------------------------------------- */
+/* 文書のタイポグラフィ（見出しスケールと縦のリズム）                     */
+/* ---------------------------------------------------------------------- */
+/*
+ * digital.go.jpの実測値に合わせる。読みやすさは主にここで決まる。
+ *   見出しと本文のサイズ差: H1は本文の約2.6倍、H2は約1.9倍
+ *   セクション間の余白: H2の上に72px（モバイル）〜96px（デスクトップ）
+ * 見出しを本文より少し大きくする程度だと階層が伝わらず、
+ * 余白が足りないとセクションの切れ目が見えないため、どちらも大きく取る。
+ */
+:root {
+  --space-section: 72px;   /* セクション（H2）の前に置く余白 */
+  --space-subsection: 40px; /* 小見出し（H3）の前に置く余白 */
+  --space-block: 16px;      /* 段落など、ブロック間の余白 */
+  --font-size-h1: calc(28 / 16 * 1rem);
+  --font-size-h2: calc(24 / 16 * 1rem);
+  --font-size-h3: calc(20 / 16 * 1rem);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --space-section: 96px;
+    --space-subsection: 56px;
+    --space-block: 24px;
+    --font-size-h1: calc(45 / 16 * 1rem);
+    --font-size-h2: calc(32 / 16 * 1rem);
+    --font-size-h3: calc(24 / 16 * 1rem);
+  }
+}
+
 h1, h2, h3 {
   letter-spacing: 0;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+/* 見出しの下は詰め、上は大きく空ける。見出しが「次の内容の始まり」として
+   見えるようにするため、上下の余白は非対称にする。 */
+h2 {
+  margin: var(--space-section) 0 var(--space-block);
+  font-size: var(--font-size-h2);
+  line-height: 1.5;
+}
+
+h3 {
+  margin: var(--space-subsection) 0 var(--space-block);
+  font-size: var(--font-size-h3);
+  line-height: 1.5;
+}
+
+/* セクションの先頭に来る見出しは、上の余白をセクション自身に持たせる
+   （見出しとセクションの両方に余白があると二重になるため）。 */
+:is(section, article, div) > :is(h2, h3):first-child {
+  margin-top: 0;
+}
+
+/* 箱を外した読み物セクションどうしの間隔。見出しのmargin-topと同じ量を
+   セクション側に置くことで、セクションの切れ目がはっきり見えるようにする。 */
+.content-section + .content-section,
+.allowance-section,
+.formula-note {
+  margin-top: var(--space-section);
+}
+
+/* 先頭のセクションは、ページ表題の直後なので余白を詰める。 */
+.subpage-layout > .section-heading:first-of-type + * {
+  margin-top: var(--space-block);
 }
 
 /* フォーム部品はブラウザ既定（13.33px）のままだとDADSの下限14pxを下回るため、
@@ -386,6 +450,21 @@ button {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 24px;
+}
+
+/* 読み物のセクションは箱で囲まない。デジタル庁サイトの本文ページは、
+   段落・見出しが背景も枠線もない状態で直接ページ上に置かれており、
+   これが「箱の中に箱がある」感じをなくして認知負荷を下げている。
+   枠で囲うのは、フォームや計算結果のような操作・出力の領域だけにする。 */
+.section-heading,
+.content-section,
+.allowance-section,
+.formula-note,
+.tool-intro {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 
 fieldset {

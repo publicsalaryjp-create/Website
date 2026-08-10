@@ -1,5 +1,5 @@
 .allowances-layout {
-  --subpage-max-width: 760px;
+  --subpage-max-width: 730px;
 }
 
 .section-heading p a {
@@ -60,9 +60,7 @@
 }
 
 .allowance-section h2 {
-  margin: 0 0 12px;
   color: var(--color-text);
-  font-size: 1.25rem;
 }
 
 .allowance-section p {

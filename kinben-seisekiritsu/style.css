@@ -1,13 +1,5 @@
-.subpage-layout {
-  --subpage-gap: 22px;
-}
-
-.tool-intro {
-  margin-bottom: 24px;
-}
-
 .tool-intro p + p {
-  margin-top: 10px;
+  margin-top: var(--space-block);
 }
 
 /* 数式ブロック。折り返しは「項（.formula-term）」単位でのみ起こるようにし、
