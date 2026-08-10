@@ -172,34 +172,34 @@
         期末手当と勤勉手当は、どちらも「基礎額」に決まった割合を掛けて計算されます。
       </p>
       <ul>
-        <li>期末手当 ＝ 期末手当基礎額（<u><strong>俸給</strong></u>＋扶養手当＋期末手当の地域手当＋<u><strong>役職段階別加算額</strong></u>＋<u><strong>管理職加算額</strong></u>）× 在職期間別割合</li>
+        <li>期末手当 ＝ 期末手当基礎額（<u><strong>俸給</strong></u>＋扶養手当＋期末手当の地域手当＋<u><strong>役職段階別加算額</strong></u>＋<u><strong>管理職加算額</strong></u>）× 期別支給割合 × 在職期間別割合</li>
         <li>勤勉手当 ＝ 勤勉手当基礎額（<u><strong>俸給</strong></u>＋勤勉手当の地域手当＋<u><strong>役職段階別加算額</strong></u>＋<u><strong>管理職加算額</strong></u>）× 期間率 × 成績率</li>
       </ul>
       <p>
-        ここで、2つの基礎額のうち俸給・役職段階別加算額・管理職加算額が共通することに着目します。また、期間率は1とします。
+        ここで、2つの基礎額のうち俸給・役職段階別加算額・管理職加算額が共通することに着目します。また、在職期間別割合及び期間率は1とします。
       </p>
       <p>
         すると、上記はそれぞれ次のように変形できます。
       </p>
-      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">在職期間別割合</span></span> ＝ <u><strong>俸給</strong></u> ＋ 扶養手当 ＋ 期末手当の地域手当 ＋ <u><strong>役職段階別加算額</strong></u> ＋ <u><strong>管理職加算額</strong></u></code></p>
+      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> ＝ <u><strong>俸給</strong></u> ＋ 扶養手当 ＋ 期末手当の地域手当 ＋ <u><strong>役職段階別加算額</strong></u> ＋ <u><strong>管理職加算額</strong></u></code></p>
       <p><code><span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span> ＝ <u><strong>俸給</strong></u> ＋ 勤勉手当の地域手当 ＋ <u><strong>役職段階別加算額</strong></u> ＋ <u><strong>管理職加算額</strong></u></code></p>
       <p>
         2式から、共通する俸給・役職段階別加算額・管理職加算額が消えるように変形します。
       </p>
-      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">在職期間別割合</span></span> − 扶養手当 − 期末手当の地域手当 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span> − 勤勉手当の地域手当</code></p>
+      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> − 扶養手当 − 期末手当の地域手当 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span> − 勤勉手当の地域手当</code></p>
       <p>
         ここで、期末手当の地域手当は「（俸給＋扶養手当）× 支給割合」、勤勉手当の地域手当は「俸給 × 支給割合」で計算されるため、これらを代入して俸給の項を消します。
       </p>
-      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">在職期間別割合</span></span> − 扶養手当 − 扶養手当 × 地域手当の支給割合 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span></code></p>
+      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> − 扶養手当 − 扶養手当 × 地域手当の支給割合 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span></code></p>
       <p>
         これより、次の式が得られます。
       </p>
-      <p><code>成績率 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den"><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">在職期間別割合</span></span> − 扶養手当 − 扶養手当 × 地域手当の支給割合</span></span></code></p>
+      <p><code>成績率 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den"><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> − 扶養手当 − 扶養手当 × 地域手当の支給割合</span></span></code></p>
       <p>
         このように、俸給や役職段階別加算額・管理職加算額を個別に入力しなくても、期末手当・勤勉手当の金額と扶養手当・地域手当の支給割合だけで成績率を逆算できます。
       </p>
       <p class="hint">※簡単のため、専門スタッフ職調整手当・広域移動手当・研究員調整手当は考慮していません。</p>
-      <p class="hint">※休職者、4月採用者に対する6月期の賞与など、期間率が1にならない場合もあります。</p>
+      <p class="hint">※休職者、4月採用者に対する6月期の賞与など、在職期間別割合や期間率が1にならない場合もあります。</p>
     </section>
 
   </main>
