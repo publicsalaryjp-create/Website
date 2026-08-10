@@ -12,7 +12,12 @@
   --color-bg: var(--color-neutral-white);
   --color-subtle: var(--color-neutral-solid-gray-50);
   --color-panel: var(--color-neutral-white);
+  /* 罫線は2種類を使い分ける。
+     --color-border: 表の罫線など、区切りを控えめに示す髪の毛線
+     --color-border-frame: 項目を1つずつ囲む枠。DADSのcardコンポーネントと同じ
+       gray-420を使い、枠として認識できるだけのコントラストを確保する */
   --color-border: var(--color-neutral-solid-gray-200);
+  --color-border-frame: var(--color-neutral-solid-gray-420);
   --color-border-strong: var(--color-neutral-solid-gray-500);
 
   /* キーカラー: DADSのkey（blue）系。本文中の文字色として使う--color-primaryは
@@ -142,9 +147,9 @@ h3 {
 }
 
 /* 箱を外した読み物セクションどうしの間隔。見出しのmargin-topと同じ量を
-   セクション側に置くことで、セクションの切れ目がはっきり見えるようにする。 */
+   セクション側に置くことで、セクションの切れ目がはっきり見えるようにする。
+   （枠のある項目は枠自体が区切りになるので、この余白は使わない） */
 .content-section + .content-section,
-.allowance-section,
 .formula-note {
   margin-top: var(--space-section);
 }
@@ -447,24 +452,43 @@ button {
    カードが並ぶことによる視覚的なノイズを減らし、本文に視線を集める。 */
 .panel {
   background: var(--color-panel);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-frame);
   border-radius: var(--radius-md);
   padding: 24px;
 }
 
-/* 読み物のセクションは箱で囲まない。デジタル庁サイトの本文ページは、
-   段落・見出しが背景も枠線もない状態で直接ページ上に置かれており、
-   これが「箱の中に箱がある」感じをなくして認知負荷を下げている。
-   枠で囲うのは、フォームや計算結果のような操作・出力の領域だけにする。 */
+/*
+ * 枠の使い分け（デジタル庁サイトの流儀）
+ *
+ * 枠なし: ひと続きの解説文やページの表題。段落や見出しが背景も枠線もない
+ *   状態でページ上に直接置かれる。読み物を箱に入れると「箱の中に箱」になり
+ *   認知負荷が上がるため。
+ * 枠あり: 並列する独立した項目（各手当の解説、サイトの各特徴など）。
+ *   項目ごとに枠で囲むことで、どこからどこまでが1つの意味のまとまりかを示す。
+ */
 .section-heading,
-.content-section,
-.allowance-section,
 .formula-note,
 .tool-intro {
   background: none;
   border: 0;
   border-radius: 0;
   padding: 0;
+}
+
+/* 並列する項目を1つずつ囲む枠。DADSのcardコンポーネントに準拠する。 */
+.item-frame,
+.allowance-section,
+.feature-list > li {
+  border: 1px solid var(--color-border-frame);
+  border-radius: calc(16 / 16 * 1rem);
+  background: var(--color-panel);
+  padding: calc(16 / 16 * 1rem) calc(24 / 16 * 1rem) calc(24 / 16 * 1rem);
+}
+
+/* 枠のある項目どうしは、枠自体が区切りを示すので余白を詰める
+   （枠のない読み物のセクション間はvar(--space-section)で大きく空ける）。 */
+.allowance-section {
+  margin-top: calc(32 / 16 * 1rem);
 }
 
 fieldset {
