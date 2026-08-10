@@ -6,9 +6,11 @@
   <meta name="description" content="期末手当と勤勉手当の支給額から、国家公務員の勤勉手当の成績率を概算する計算機です。">
   <title>勤勉手当の成績率を逆算｜国家公務員給与計算機</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2321568f'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3E%C2%A5%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/style.css?v=20260808-7">
-  <link rel="stylesheet" href="../css/subpage.css?v=20260808-2">
-  <link rel="stylesheet" href="style.css?v=20260808-8">
+  <link rel="stylesheet" href="../css/dads-tokens.css?v=20260811-1">
+  <link rel="stylesheet" href="../css/style.css?v=20260811-2">
+  <link rel="stylesheet" href="../css/dads-components.css?v=20260811-1">
+  <link rel="stylesheet" href="../css/subpage.css?v=20260811-1">
+  <link rel="stylesheet" href="style.css?v=20260811-2">
 </head>
 <body>
   <header class="site-header tool-header" id="page-top">
@@ -170,34 +172,109 @@
       <h2>計算の仕組み</h2>
       <p>
         期末手当と勤勉手当は、どちらも「基礎額」に決まった割合を掛けて計算されます。
+        <span class="term-common-legend"><strong class="term-common">青字</strong>の項は2つの式に共通するため、計算の途中で消えます。</span>
       </p>
-      <ul>
-        <li>期末手当 ＝ 期末手当基礎額（<u><strong>俸給</strong></u>＋扶養手当＋期末手当の地域手当＋<u><strong>役職段階別加算額</strong></u>＋<u><strong>管理職加算額</strong></u>）× 期別支給割合 × 在職期間別割合</li>
-        <li>勤勉手当 ＝ 勤勉手当基礎額（<u><strong>俸給</strong></u>＋勤勉手当の地域手当＋<u><strong>役職段階別加算額</strong></u>＋<u><strong>管理職加算額</strong></u>）× 期間率 × 成績率</li>
-      </ul>
-      <p>
-        ここで、2つの基礎額のうち俸給・役職段階別加算額・管理職加算額が共通することに着目します。また、在職期間別割合及び期間率は1とします。
+      <div class="formula-def-list">
+        <div class="formula-def">
+          <p class="formula-def-main">期末手当 ＝ 期末手当基礎額 × 期別支給割合 × 在職期間別割合</p>
+          <p class="formula formula--sub">
+            <span class="formula-term">期末手当基礎額</span>
+            <span class="formula-op">＝</span>
+            <span class="formula-term"><strong class="term-common">俸給</strong></span>
+            <span class="formula-term">＋ 扶養手当</span>
+            <span class="formula-term">＋ 期末手当の地域手当</span>
+            <span class="formula-term">＋ <strong class="term-common">役職段階別加算額</strong></span>
+            <span class="formula-term">＋ <strong class="term-common">管理職加算額</strong></span>
+          </p>
+        </div>
+        <div class="formula-def">
+          <p class="formula-def-main">勤勉手当 ＝ 勤勉手当基礎額 × 期間率 × 成績率</p>
+          <p class="formula formula--sub">
+            <span class="formula-term">勤勉手当基礎額</span>
+            <span class="formula-op">＝</span>
+            <span class="formula-term"><strong class="term-common">俸給</strong></span>
+            <span class="formula-term">＋ 勤勉手当の地域手当</span>
+            <span class="formula-term">＋ <strong class="term-common">役職段階別加算額</strong></span>
+            <span class="formula-term">＋ <strong class="term-common">管理職加算額</strong></span>
+          </p>
+        </div>
+      </div>
+
+      <p class="formula-result-lead">
+        この2式から共通する項を消していくと、最終的に次の式が得られます。本ツールはこの式で成績率を求めています。
       </p>
-      <p>
-        すると、上記はそれぞれ次のように変形できます。
+      <p class="formula formula--result">
+        <span class="formula-term">成績率</span>
+        <span class="formula-op">＝</span>
+        <span class="formula-term"><span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den"><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> − 扶養手当 − 扶養手当 × 地域手当の支給割合</span></span></span>
       </p>
-      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> ＝ <u><strong>俸給</strong></u> ＋ 扶養手当 ＋ 期末手当の地域手当 ＋ <u><strong>役職段階別加算額</strong></u> ＋ <u><strong>管理職加算額</strong></u></code></p>
-      <p><code><span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span> ＝ <u><strong>俸給</strong></u> ＋ 勤勉手当の地域手当 ＋ <u><strong>役職段階別加算額</strong></u> ＋ <u><strong>管理職加算額</strong></u></code></p>
-      <p>
-        2式から、共通する俸給・役職段階別加算額・管理職加算額が消えるように変形します。
-      </p>
-      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> − 扶養手当 − 期末手当の地域手当 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span> − 勤勉手当の地域手当</code></p>
-      <p>
-        ここで、期末手当の地域手当は「（俸給＋扶養手当）× 支給割合」、勤勉手当の地域手当は「俸給 × 支給割合」で計算されるため、これらを代入して俸給の項を消します。
-      </p>
-      <p><code><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> − 扶養手当 − 扶養手当 × 地域手当の支給割合 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span></code></p>
-      <p>
-        これより、次の式が得られます。
-      </p>
-      <p><code>成績率 ＝ <span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den"><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span> − 扶養手当 − 扶養手当 × 地域手当の支給割合</span></span></code></p>
       <p>
         このように、俸給や役職段階別加算額・管理職加算額を個別に入力しなくても、期末手当・勤勉手当の金額と扶養手当・地域手当の支給割合だけで成績率を逆算できます。
       </p>
+
+      <details class="dads-accordion formula-derivation">
+        <summary class="dads-accordion__summary">
+          <span class="dads-accordion__icon" aria-hidden="true">
+            <svg class="dads-accordion__icon-svg" width="16" height="16" viewBox="0 0 16 16" fill="none" focusable="false">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          この式が導かれるまでの計算を見る
+        </summary>
+        <div class="dads-accordion__content">
+          <ol class="formula-steps">
+            <li>
+              <p>
+                2つの基礎額のうち俸給・役職段階別加算額・管理職加算額が共通することに着目します。また、在職期間別割合及び期間率は1とします。すると、上記はそれぞれ次のように変形できます。
+              </p>
+              <p class="formula">
+                <span class="formula-term"><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span></span>
+                <span class="formula-op">＝</span>
+                <span class="formula-term"><strong class="term-common">俸給</strong></span>
+                <span class="formula-term">＋ 扶養手当</span>
+                <span class="formula-term">＋ 期末手当の地域手当</span>
+                <span class="formula-term">＋ <strong class="term-common">役職段階別加算額</strong></span>
+                <span class="formula-term">＋ <strong class="term-common">管理職加算額</strong></span>
+              </p>
+              <p class="formula">
+                <span class="formula-term"><span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span></span>
+                <span class="formula-op">＝</span>
+                <span class="formula-term"><strong class="term-common">俸給</strong></span>
+                <span class="formula-term">＋ 勤勉手当の地域手当</span>
+                <span class="formula-term">＋ <strong class="term-common">役職段階別加算額</strong></span>
+                <span class="formula-term">＋ <strong class="term-common">管理職加算額</strong></span>
+              </p>
+            </li>
+            <li>
+              <p>2式から、共通する俸給・役職段階別加算額・管理職加算額が消えるように変形します。</p>
+              <p class="formula">
+                <span class="formula-term"><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span></span>
+                <span class="formula-term">− 扶養手当</span>
+                <span class="formula-term">− 期末手当の地域手当</span>
+                <span class="formula-op">＝</span>
+                <span class="formula-term"><span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span></span>
+                <span class="formula-term">− 勤勉手当の地域手当</span>
+              </p>
+            </li>
+            <li>
+              <p>
+                ここで、期末手当の地域手当は「（俸給＋扶養手当）× 支給割合」、勤勉手当の地域手当は「俸給 × 支給割合」で計算されるため、これらを代入して俸給の項を消します。
+              </p>
+              <p class="formula">
+                <span class="formula-term"><span class="fraction"><span class="fraction-num">期末手当</span><span class="fraction-den">期別支給割合</span></span></span>
+                <span class="formula-term">− 扶養手当</span>
+                <span class="formula-term">− 扶養手当 × 地域手当の支給割合</span>
+                <span class="formula-op">＝</span>
+                <span class="formula-term"><span class="fraction"><span class="fraction-num">勤勉手当</span><span class="fraction-den">成績率</span></span></span>
+              </p>
+            </li>
+            <li>
+              <p>これを成績率について解くと、上記の式が得られます。</p>
+            </li>
+          </ol>
+        </div>
+      </details>
+
       <p class="hint">※簡単のため、専門スタッフ職調整手当・広域移動手当・研究員調整手当は考慮していません。</p>
       <p class="hint">※休職者、4月採用者に対する6月期の賞与など、在職期間別割合や期間率が1にならない場合もあります。</p>
     </section>

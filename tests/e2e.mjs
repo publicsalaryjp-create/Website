@@ -111,7 +111,7 @@ await checkNoConsoleErrors(
   const disclaimerText = await page.textContent("#disclaimer");
   report(
     "kinben-seisekiritsu: 免責事項が表示される",
-    disclaimerText.includes("計算結果の正確性を保証するものではありません") &&
+    disclaimerText.includes("実際の値と厳密に一致することを保証するものではありません") &&
       disclaimerText.includes("運営者は一切責任を負いません"),
     disclaimerText
   );

@@ -18,7 +18,7 @@
 
 .toc-heading {
   margin: 0 0 8px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--color-primary-dark);
   letter-spacing: 0.04em;
@@ -34,7 +34,7 @@
 .toc li {
   break-inside: avoid;
   padding: 2px 0;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 
 .toc a {
@@ -54,7 +54,7 @@
   display: block;
   margin-bottom: 6px;
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -62,12 +62,12 @@
 .allowance-section h2 {
   margin: 0 0 12px;
   color: var(--color-primary-dark);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .allowance-section p {
   margin: 0 0 12px;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .allowance-section p:last-child {
@@ -77,7 +77,7 @@
 .allowance-list {
   margin: 0 0 14px;
   padding-left: 1.2em;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .allowance-list li {
@@ -103,7 +103,7 @@
 .info-table td {
   padding: 8px 10px;
   border-bottom: 1px solid var(--color-border);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   text-align: left;
   white-space: nowrap;
 }
@@ -125,12 +125,12 @@
 
 .allowances-links .footer-heading {
   margin: 0 0 12px;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   color: var(--color-primary-dark);
 }
 
 .allowances-links .footer-note {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .allowances-links .footer-note a {

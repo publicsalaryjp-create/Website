@@ -9,12 +9,12 @@
 .content-section h2 {
   margin: 0 0 12px;
   color: var(--color-primary-dark);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .content-section p {
   margin: 0 0 12px;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .content-section p:last-child {
@@ -24,7 +24,7 @@
 .content-section ul {
   margin: 0 0 14px;
   padding-left: 1.2em;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .content-section ul:last-child {
@@ -57,14 +57,14 @@
 
 .content-section .feature-list .feature-title {
   margin: 0 0 5px;
-  font-size: 0.94rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-primary-dark);
 }
 
 .content-section .feature-list .feature-desc {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -72,7 +72,7 @@
   list-style: disc;
   margin: 0;
   padding-left: 1.2em;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
   line-height: 1.55;
 }

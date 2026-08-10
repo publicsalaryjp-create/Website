@@ -1,39 +1,55 @@
 /**
  * デザインシステム
- * トークン（色・影・角丸・間隔）をカスタムプロパティで一元管理し、
- * 政府系デザインシステムの明快さと、モダンなSaaS/家計計算ツールの
- * 洗練さ（カード型の陰影・強調される合計金額・滑らかな操作感）を
- * 参考にしつつ、このサイト独自の配色・構成でまとめている。
+ * デジタル庁デザインシステム（DADS）に準拠する。色の実体はcss/dads-tokens.cssの
+ * プリミティブトークンに集約し、ここではサイト内での意味づけ（セマンティック
+ * トークン）だけを定義する。色を変えたい場合は、参照するDADSトークンを
+ * 差し替えることで、DADSのパレットから外れないようにしている。
+ * 本文のタイポグラフィはDADS標準の16px / 行送り1.7 / 字間0.02emに合わせる。
  */
 :root {
-  --color-bg: #f3f5fa;
-  --color-panel: #ffffff;
-  --color-border: #e3e7ef;
-  --color-border-strong: #7c8898;
-  --color-primary: #21568f;
-  --color-primary-dark: #133758;
-  --color-primary-light: #eaf1fb;
-  --color-accent: #096b4c;
-  --color-accent-light: #e5f6ef;
-  --color-text: #000000;
-  --color-muted: #000000;
-  --color-total-bg: #eef3fb;
-  --color-warning-bg: #fdf6e3;
-  --color-warning-border: #edd48a;
-  --color-warning-text: #6b4e05;
-  --color-hero-bg: #0017c1;
-  --color-positive: #096b4c;
-  --color-negative: #b3261e;
-  --font-hero: "Noto Sans", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  /* 面・境界: DADSのニュートラル（solid gray）系 */
+  --color-bg: var(--color-neutral-solid-gray-50);
+  --color-panel: var(--color-neutral-white);
+  --color-border: var(--color-neutral-solid-gray-100);
+  --color-border-strong: var(--color-neutral-solid-gray-500);
 
-  --shadow-xs: 0 1px 2px rgba(20, 30, 50, 0.05);
-  --shadow-sm: 0 2px 6px rgba(20, 30, 50, 0.06), 0 1px 2px rgba(20, 30, 50, 0.04);
-  --shadow-md: 0 8px 24px rgba(20, 30, 50, 0.08), 0 2px 6px rgba(20, 30, 50, 0.05);
-  --shadow-lg: 0 16px 40px rgba(20, 30, 50, 0.12), 0 4px 10px rgba(20, 30, 50, 0.06);
+  /* キーカラー: DADSのkey（blue）系。本文中の文字色として使う--color-primaryは
+     白背景でコントラスト比7:1以上を確保できるblue-1000を採用する。 */
+  --color-primary: var(--color-key-1000);
+  --color-primary-dark: var(--color-key-1200);
+  --color-primary-light: var(--color-key-50);
+
+  /* 強調（金額の増減など）: DADSのセマンティックカラー */
+  --color-accent: var(--color-semantic-success-2);
+  --color-accent-light: var(--color-primitive-green-50);
+  --color-positive: var(--color-semantic-success-2);
+  --color-negative: var(--color-semantic-error-2);
+
+  /* テキスト: DADSは純黒(#000)ではなくsolid gray 900を本文色に使う */
+  --color-text: var(--color-neutral-solid-gray-900);
+  --color-muted: var(--color-neutral-solid-gray-700);
+
+  --color-total-bg: var(--color-key-50);
+  --color-warning-bg: var(--color-primitive-yellow-50);
+  --color-warning-border: var(--color-primitive-yellow-300);
+  --color-warning-text: var(--color-semantic-warning-yellow-2);
+  --color-hero-bg: var(--color-key-900);
+  --font-hero: var(--font-family-sans);
+
+  /* 影: DADSのelevationスケール */
+  --shadow-xs: var(--elevation-1);
+  --shadow-sm: var(--elevation-1);
+  --shadow-md: var(--elevation-3);
+  --shadow-lg: var(--elevation-5);
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
+
+  /* DADS本文タイポグラフィ（.dads-u-std-16N-170相当）をサイト既定にする */
+  --font-size-body: calc(16 / 16 * 1rem);
+  --line-height-body: 1.7;
+  --letter-spacing-body: 0.02em;
 
   --transition-fast: 120ms ease;
 }
@@ -52,18 +68,50 @@
 
 body {
   margin: 0;
-  font-family: "Noto Sans JP", "Noto Sans", system-ui, sans-serif;
+  font-family: var(--font-family-sans);
   background: var(--color-bg);
-  background-image: radial-gradient(circle at 15% 0%, rgba(33, 86, 143, 0.06), transparent 45%),
-    radial-gradient(circle at 85% 0%, rgba(14, 143, 104, 0.05), transparent 40%);
-  background-attachment: fixed;
   color: var(--color-text);
-  line-height: 1.65;
+  /* DADS標準の本文タイポグラフィ（.dads-u-std-16N-170相当） */
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
   -webkit-font-smoothing: antialiased;
 }
 
+/* DADSの見出しは字間0（本文の0.02emより詰める）。 */
 h1, h2, h3 {
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
+}
+
+/* フォーム部品はブラウザ既定（13.33px）のままだとDADSの下限14pxを下回るため、
+   本文のフォント設定を継承させる。 */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+/* DADSのリンク表現。下線を標準とし、色だけに依存せず判別できるようにする。 */
+:where(a):any-link {
+  color: var(--color-primitive-blue-1000);
+  text-decoration: underline;
+  text-decoration-thickness: calc(1 / 16 * 1rem);
+  text-underline-offset: calc(3 / 16 * 1rem);
+}
+
+@media (hover: hover) {
+  :where(a):hover {
+    color: var(--color-primitive-blue-900);
+    text-decoration-thickness: calc(3 / 16 * 1rem);
+  }
+}
+
+:where(a):active {
+  color: var(--color-primitive-orange-800);
+  text-decoration-thickness: calc(1 / 16 * 1rem);
 }
 
 /* ---------------------------------------------------------------------- */
@@ -91,14 +139,14 @@ h1, h2, h3 {
 .site-header h1 {
   position: relative;
   margin: 0 0 8px;
-  font-size: 2.2rem;
+  font-size: 2rem;
   font-weight: 700;
 }
 
 .subtitle {
   position: relative;
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   opacity: 0.92;
 }
 
@@ -152,7 +200,7 @@ h1, h2, h3 {
   border-radius: 999px;
   background: var(--color-primary-light);
   color: var(--color-primary-dark);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
   transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
@@ -186,12 +234,12 @@ h1, h2, h3 {
   max-width: 760px;
   margin: 22px auto;
   padding: 14px 16px;
-  border: 1px solid #d9dee5;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: #f7f8fa;
-  font-size: 0.75rem;
+  background: var(--color-bg);
+  font-size: 0.875rem;
   line-height: 1.65;
-  color: #374151;
+  color: var(--color-muted);
 }
 
 .disclaimer strong {
@@ -203,7 +251,7 @@ h1, h2, h3 {
 .disclaimer-note {
   margin: 8px 0 0;
   padding-top: 8px;
-  border-top: 1px solid #d9dee5;
+  border-top: 1px solid var(--color-border);
 }
 
 .disclaimer-note:empty {
@@ -260,12 +308,12 @@ h1, h2, h3 {
 }
 
 .mode-tab-title {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .mode-tab-desc {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--color-muted);
   text-align: center;
@@ -396,13 +444,13 @@ legend::before {
   .regional-location-fields select {
     padding-left: 26px;
     padding-right: 30px;
-    font-size: 0.88rem;
+    font-size: 0.875rem;
   }
 }
 
 .field label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-muted);
   margin-bottom: 5px;
@@ -418,7 +466,7 @@ input[type="number"] {
   padding: 9px 12px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-family: inherit;
   background: #fff;
   color: var(--color-text);
@@ -471,7 +519,7 @@ input:focus-visible {
 
 .field-label-text {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-muted);
   margin-bottom: 5px;
@@ -493,7 +541,7 @@ input:focus-visible {
   padding: 9px 12px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 400;
   color: var(--color-text);
   cursor: pointer;
@@ -643,7 +691,7 @@ input:focus-visible {
   border-radius: var(--radius-sm);
   background: #fff;
   color: var(--color-primary-dark);
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
@@ -696,7 +744,7 @@ input:focus-visible {
   flex: 0 0 40px;
   width: 40px;
   padding: 0;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 
@@ -720,7 +768,7 @@ input:focus-visible {
   background: var(--color-primary);
   color: #fff;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -748,7 +796,7 @@ input:focus-visible {
   border-radius: var(--radius-sm);
   background: #fff;
   color: var(--color-primary-dark);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
   transition: background var(--transition-fast), border-color var(--transition-fast),
@@ -780,7 +828,7 @@ input:focus-visible {
   border-radius: var(--radius-sm);
   background: #fff;
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
   transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
@@ -797,7 +845,7 @@ input:focus-visible {
 /* ---------------------------------------------------------------------- */
 
 .hint {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
   margin: 5px 0 0;
   line-height: 1.55;
@@ -831,7 +879,7 @@ input:focus-visible {
   border-radius: 50%;
   background: var(--color-panel);
   color: var(--color-muted);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -869,7 +917,7 @@ input:focus-visible {
 .result-panel-heading {
   margin: 0 0 16px;
   color: var(--color-text);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .result-hero {
@@ -888,13 +936,13 @@ input:focus-visible {
 }
 
 .result-hero-label {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
   opacity: 0.88;
 }
 
 .result-hero-value {
-  font-size: 2.1rem;
+  font-size: 2rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
@@ -904,7 +952,7 @@ input:focus-visible {
    選択中バージョンが「現行」以外で、比較基準データも読み込めている場合のみ表示する
    （js/data.jsのhasVintageComparison、js/form-controls.jsのrenderResultDiffs参照）。 */
 .result-hero-diff {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 3px 12px;
   border-radius: 999px;
@@ -913,7 +961,7 @@ input:focus-visible {
 }
 
 .result-diff-header-row th {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--color-muted);
   white-space: nowrap;
@@ -961,13 +1009,13 @@ input:focus-visible {
   }
 
   .mobile-floating-result-label {
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     font-weight: 600;
     opacity: 0.88;
   }
 
   .mobile-floating-result-value {
-    font-size: 1.3rem;
+    font-size: 1.375rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
@@ -980,7 +1028,7 @@ input:focus-visible {
 
 .result-detail-heading {
   margin: 0 0 8px;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--color-muted);
   text-transform: uppercase;
@@ -997,7 +1045,7 @@ input:focus-visible {
   text-align: left;
   padding: 9px 4px;
   border-bottom: 1px solid var(--color-border);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .result-table th {
@@ -1016,7 +1064,7 @@ input:focus-visible {
    人事院勧告反映後を選んでいるときだけ.show-diffが付いて表示される
    （js/app.js・js/simple-mode.jsのrenderResult/renderSimpleResult参照）。 */
 .result-table td.result-diff {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-positive);
   padding-left: 10px;
@@ -1072,16 +1120,16 @@ input:focus-visible {
   max-width: 760px;
   margin: 22px auto 36px;
   padding: 14px 16px;
-  border: 1px solid #d9dee5;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: #f7f8fa;
+  background: var(--color-bg);
   text-align: left;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
 }
 
 .site-footer a {
-  color: #1f2933;
+  color: var(--color-primitive-blue-1000);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -1089,11 +1137,11 @@ input:focus-visible {
 }
 
 .site-footer a:hover {
-  color: #000;
+  color: var(--color-primitive-blue-900);
 }
 
 .footer-heading {
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--color-text);
   margin: 0 0 12px;
@@ -1122,8 +1170,8 @@ input:focus-visible {
   max-width: 720px;
   margin: 12px 0 0;
   padding-top: 12px;
-  border-top: 1px solid #e2e6eb;
-  font-size: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
 }
 
 /* ---------------------------------------------------------------------- */
@@ -1142,7 +1190,7 @@ input:focus-visible {
 }
 
 .share-links__label {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
   margin-right: 2px;
 }
@@ -1153,7 +1201,7 @@ input:focus-visible {
   gap: 6px;
   padding: 8px 16px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;

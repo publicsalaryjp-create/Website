@@ -10,20 +10,54 @@
   margin-top: 10px;
 }
 
-.formula-note code {
-  display: inline-flex;
+/* 数式ブロック。折り返しは「項（.formula-term）」単位でのみ起こるようにし、
+   演算子が行末に取り残されないようにする（項の途中では折り返さない）。 */
+.formula {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3em;
-  font-family: inherit;
+  justify-content: center;
+  gap: 0.2em 0.45em;
+  margin: 0;
+  padding: 12px 14px;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  font-size: 1rem;
+  line-height: 1.6;
+  /* 項単位で折り返してもなお収まらない式（入れ子の分数を含む結論の式など）は、
+     ページ全体を横に広げるのではなく、この枠の中だけを横スクロールさせる。 */
+  overflow-x: auto;
 }
 
-.formula-note p:has(code) + p:has(code) {
+/* 演算子と直後の項を1つの不可分な単位として扱う。 */
+.formula-term {
+  white-space: nowrap;
+}
+
+.formula-op {
+  color: var(--color-muted);
+}
+
+.formula + .formula {
   margin-top: 8px;
+}
+
+/* 導出の結論となる式。アクセント色で他の途中式と区別する。 */
+.formula--result {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+/* 定義カード内の内訳式。主となる式より一段弱いトーンにする。 */
+.formula--sub {
+  justify-content: flex-start;
+  margin-top: 6px;
+  padding: 0 0 0 1.1em;
+  background: none;
+  border: none;
+  font-size: 0.875rem;
+  color: var(--color-muted);
 }
 
 .fraction {
@@ -61,13 +95,112 @@
   vertical-align: middle;
 }
 
+.formula-def-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 0;
+}
+
+.formula-def {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.formula-def-main {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.term-common {
+  color: var(--color-primary);
+}
+
+.term-common-legend {
+  color: var(--color-muted);
+}
+
+.formula-result-lead {
+  margin-top: 18px;
+}
+
+/* 導出過程のアコーディオン（DADSのaccordion）。結論の式は常時表示し、
+   途中の代数変形は必要な人だけが開けるようにして初期表示の情報量を抑える。 */
+.formula-derivation {
+  margin-top: 18px;
+  border-top: 1px solid var(--color-neutral-solid-gray-420);
+}
+
+.formula-derivation .dads-accordion__summary {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.formula-derivation .dads-accordion__content {
+  padding-top: 0;
+}
+
+/* 式変形の各段階。左端に連番を置き、縦の流れとして追えるようにする。 */
+.formula-steps {
+  counter-reset: formula-step;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 18px 0 14px;
+  padding: 0;
+}
+
+.formula-steps > li {
+  counter-increment: formula-step;
+  position: relative;
+  padding-left: 34px;
+}
+
+.formula-steps > li::before {
+  content: counter(formula-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* 連番どうしをつなぐ縦線（最後の項目には引かない）。 */
+.formula-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: 11.5px;
+  bottom: -18px;
+  border-left: 1px solid var(--color-border);
+}
+
+.formula-steps > li > p {
+  margin: 0 0 8px;
+}
+
+.formula-steps > li > p:last-child {
+  margin-bottom: 0;
+}
+
 .form-category-heading {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 26px 0 18px;
   color: var(--color-primary-dark);
-  font-size: 0.92rem;
+  font-size: 1rem;
   white-space: nowrap;
 }
 
@@ -84,7 +217,7 @@
 
 .eyebrow {
   color: var(--color-primary);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -96,14 +229,14 @@
 .amount-field > label {
   display: block;
   margin-bottom: 6px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .amount-field select {
   height: 48px;
   padding-left: 34px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   text-align: center;
   text-align-last: center;
 }
@@ -141,7 +274,7 @@
   display: block;
   margin-bottom: 6px;
   color: var(--color-text);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .staff-type-field legend::before {
@@ -190,12 +323,12 @@
 }
 
 .staff-type-options strong {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .staff-type-options small {
   margin-top: 2px;
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   font-weight: 400;
 }
 
@@ -260,8 +393,8 @@
 .input-error {
   min-height: 1.25em;
   margin: 3px 0 0;
-  color: #b42318;
-  font-size: 0.76rem;
+  color: var(--color-semantic-error-2);
+  font-size: 0.875rem;
 }
 
 .calculate-button {
@@ -298,7 +431,7 @@
 
 .result-kicker {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   opacity: 0.78;
 }
@@ -322,7 +455,7 @@
 
 .empty-result p {
   margin: 14px 0 0;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   opacity: 0.78;
 }
 
@@ -334,7 +467,7 @@
 .result-label,
 .result-caption {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   opacity: 0.82;
 }
 
@@ -352,7 +485,7 @@
 }
 
 .category-result span {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   opacity: 0.82;
 }
 
@@ -374,7 +507,7 @@
 
 .rate-result span {
   margin-left: 4px;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -388,12 +521,12 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .calculation-detail p {
   margin: 8px 0 0;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   opacity: 0.72;
 }
 
@@ -408,12 +541,12 @@
 .assumption-note h2 {
   margin: 0 0 6px;
   color: var(--color-primary-dark);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .assumption-note p {
   margin: 5px 0;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 680px) {
