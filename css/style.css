@@ -292,26 +292,41 @@ button {
   padding: 0 20px;
 }
 
+/* DADSのtabコンポーネントに倣い、選択中も背景は白のままにする。
+   選択状態は「太字＋上端のキーカラーのバー」で示し、色面で塗り分けない。 */
 .mode-tab {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 12px 16px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: #fff;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--color-neutral-solid-gray-420);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--color-panel);
   color: var(--color-text);
   font: inherit;
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast),
-    box-shadow var(--transition-fast);
+  transition: background var(--transition-fast);
+}
+
+/* 選択中を示す上端のバー。非選択時は透明で確保しておき、
+   選択の切替で高さが動かないようにする。 */
+.mode-tab::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  left: -1px;
+  height: 3px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
 }
 
 .mode-tab-title {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .mode-tab-desc {
@@ -321,20 +336,23 @@ button {
   text-align: center;
 }
 
-.mode-tab.is-active .mode-tab-desc {
-  color: rgba(255, 255, 255, 0.85);
+@media (hover: hover) {
+  .mode-tab:not(.is-active):hover {
+    background: var(--color-subtle);
+  }
+
+  .mode-tab:not(.is-active):hover .mode-tab-title {
+    text-decoration: underline;
+    text-underline-offset: calc(3 / 16 * 1rem);
+  }
 }
 
-.mode-tab:hover {
-  border-color: var(--color-primary);
-  background: var(--color-primary-light);
+.mode-tab.is-active::before {
+  background: var(--color-key-900);
 }
 
-.mode-tab.is-active {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: #fff;
-  box-shadow: var(--shadow-sm);
+.mode-tab.is-active .mode-tab-title {
+  font-weight: 700;
 }
 
 .simple-intro {
@@ -420,11 +438,15 @@ legend::before {
   margin: 8px 0 14px;
 }
 
+/* 「自動で設定されました」という中立な状態通知。DADSのchip-label（data-color="gray"）
+   に倣い、灰系で示す。緑は成功・良好といった意味を持つため、中立な通知には使わない。 */
 .regional-rate-status.is-selected {
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--color-accent-light);
-  color: var(--color-accent);
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-solid-gray-50);
+  color: var(--color-neutral-solid-gray-800);
   font-weight: 700;
 }
 
