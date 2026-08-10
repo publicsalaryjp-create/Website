@@ -20,7 +20,7 @@
   margin: 0 0 8px;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
+  color: var(--color-text);
   letter-spacing: 0.04em;
 }
 
@@ -61,7 +61,7 @@
 
 .allowance-section h2 {
   margin: 0 0 12px;
-  color: var(--color-primary-dark);
+  color: var(--color-text);
   font-size: 1.25rem;
 }
 
@@ -111,7 +111,7 @@
 .info-table thead th {
   color: var(--color-muted);
   font-weight: 600;
-  background: var(--color-bg);
+  background: var(--color-subtle);
 }
 
 .info-table td {
@@ -126,7 +126,7 @@
 .allowances-links .footer-heading {
   margin: 0 0 12px;
   font-size: 1.125rem;
-  color: var(--color-primary-dark);
+  color: var(--color-text);
 }
 
 .allowances-links .footer-note {

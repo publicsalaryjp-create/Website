@@ -8,7 +8,7 @@
 
 .content-section h2 {
   margin: 0 0 12px;
-  color: var(--color-primary-dark);
+  color: var(--color-text);
   font-size: 1.25rem;
 }
 
@@ -59,7 +59,7 @@
   margin: 0 0 5px;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
+  color: var(--color-text);
 }
 
 .content-section .feature-list .feature-desc {

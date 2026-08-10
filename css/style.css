@@ -7,10 +7,12 @@
  * 本文のタイポグラフィはDADS標準の16px / 行送り1.7 / 字間0.02emに合わせる。
  */
 :root {
-  /* 面・境界: DADSのニュートラル（solid gray）系 */
-  --color-bg: var(--color-neutral-solid-gray-50);
+  /* 面・境界: デジタル庁サイトに倣い、ページ地色は白。面を色で区切らず余白で区切る。
+     --color-subtle は表や数式など「一段引っ込める」箇所にだけ使う。 */
+  --color-bg: var(--color-neutral-white);
+  --color-subtle: var(--color-neutral-solid-gray-50);
   --color-panel: var(--color-neutral-white);
-  --color-border: var(--color-neutral-solid-gray-100);
+  --color-border: var(--color-neutral-solid-gray-200);
   --color-border-strong: var(--color-neutral-solid-gray-500);
 
   /* キーカラー: DADSのkey（blue）系。本文中の文字色として使う--color-primaryは
@@ -25,8 +27,9 @@
   --color-positive: var(--color-semantic-success-2);
   --color-negative: var(--color-semantic-error-2);
 
-  /* テキスト: DADSは純黒(#000)ではなくsolid gray 900を本文色に使う */
-  --color-text: var(--color-neutral-solid-gray-900);
+  /* テキスト: デジタル庁サイトの本文色に合わせてsolid gray 800(#333)を使う。
+     見出しも同じ色にし、階層は色ではなく大きさと太さで表す。 */
+  --color-text: var(--color-neutral-solid-gray-800);
   --color-muted: var(--color-neutral-solid-gray-700);
 
   --color-total-bg: var(--color-key-50);
@@ -36,20 +39,24 @@
   --color-hero-bg: var(--color-key-900);
   --font-hero: var(--font-family-sans);
 
-  /* 影: DADSのelevationスケール */
-  --shadow-xs: var(--elevation-1);
-  --shadow-sm: var(--elevation-1);
-  --shadow-md: var(--elevation-3);
-  --shadow-lg: var(--elevation-5);
+  /* 影: デジタル庁サイトは面を影で浮かせない。区切りは細い罫線と余白で表す。
+     浮遊要素（固定表示のボタン等）にだけ最小限のelevationを使う。 */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: var(--elevation-2);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
 
-  /* DADS本文タイポグラフィ（.dads-u-std-16N-170相当）をサイト既定にする */
-  --font-size-body: calc(16 / 16 * 1rem);
+  /* 本文タイポグラフィ。デジタル庁サイトの本文は17px・行送り1.7。 */
+  --font-size-body: calc(17 / 16 * 1rem);
   --line-height-body: 1.7;
   --letter-spacing-body: 0.02em;
+
+  /* 1行の長さ（測度）の上限。長すぎる行は視線の戻りが難しく可読性を下げる。 */
+  --measure: 730px;
 
   --transition-fast: 120ms ease;
 }
@@ -118,103 +125,98 @@ button {
 /* ヘッダー                                                               */
 /* ---------------------------------------------------------------------- */
 
+/* デジタル庁サイトに倣い、ヘッダーは白地・左揃え・低い高さにする。
+   大きな色面や装飾グラデーションを置かず、ページの主役を本文にする。 */
 .site-header {
-  position: relative;
-  background: var(--color-hero-bg);
-  color: #fff;
-  padding: 40px 20px 36px;
-  text-align: center;
-  overflow: hidden;
-}
-
-.site-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle at 20% 120%, rgba(255, 255, 255, 0.14), transparent 55%),
-    radial-gradient(circle at 85% -20%, rgba(255, 255, 255, 0.12), transparent 45%);
-  pointer-events: none;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 24px 20px 16px;
+  text-align: left;
 }
 
 .site-header h1 {
-  position: relative;
-  margin: 0 0 8px;
-  font-size: 2rem;
+  margin: 0;
+  font-size: 1.375rem;
   font-weight: 700;
+  color: var(--color-text);
 }
 
 .subtitle {
-  position: relative;
-  margin: 0;
-  font-size: 1.125rem;
-  opacity: 0.92;
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
 }
 
 .subtitle + .subtitle {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 @media (max-width: 480px) {
   .site-header {
-    padding: 32px 16px 28px;
+    padding: 20px 16px 12px;
   }
 
   .site-header h1 {
-    font-size: 1.5rem;
-    letter-spacing: 0;
-  }
-
-  .subtitle {
-    font-size: 1rem;
+    font-size: 1.25rem;
   }
 }
 
 .header-link {
-  color: #fff;
+  color: var(--color-primary);
   font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-  padding-bottom: 1px;
-  transition: border-color var(--transition-fast), opacity var(--transition-fast);
 }
 
-.header-link:hover {
-  border-color: #fff;
-  opacity: 0.85;
-}
-
+/* ナビゲーションは塗りつぶしのボタン列をやめ、現在地だけを下線で示す
+   テキストメニューにする（色数を減らし、視線の停留を減らす）。 */
 .site-nav {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 16px 20px;
-  background: var(--color-panel);
+  gap: 0 24px;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 20px;
   border-bottom: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
 }
 
 .site-nav a {
-  padding: 8px 18px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--color-primary-light);
-  color: var(--color-primary-dark);
+  position: relative;
+  padding: 10px 0 12px;
+  color: var(--color-text);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 400;
   text-decoration: none;
-  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .site-nav a:hover {
-  background: var(--color-primary);
-  color: #fff;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: calc(3 / 16 * 1rem);
 }
 
 .site-nav a[aria-current="page"] {
-  background: var(--color-primary);
-  border-color: var(--color-primary-dark);
-  color: #fff;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* 現在地は太字＋下のバーで示す（背景色で塗りつぶさない）。 */
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+@media (max-width: 480px) {
+  .site-nav {
+    gap: 0 16px;
+    padding: 0 16px;
+  }
+
+  .site-nav a {
+    font-size: 0.875rem;
+  }
 }
 
 .site-header h1 a {
@@ -236,7 +238,7 @@ button {
   padding: 14px 16px;
   border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: var(--color-bg);
+  background: var(--color-subtle);
   font-size: 0.875rem;
   line-height: 1.65;
   color: var(--color-muted);
@@ -338,7 +340,7 @@ button {
 .simple-intro {
   margin: 0 0 16px;
   padding: 10px 12px;
-  background: var(--color-bg);
+  background: var(--color-subtle);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
 }
@@ -359,12 +361,13 @@ button {
   color: var(--color-primary-dark);
 }
 
+/* 面を影で浮かせず、細い罫線と余白だけで区切る（デジタル庁サイトの流儀）。
+   カードが並ぶことによる視覚的なノイズを減らし、本文に視線を集める。 */
 .panel {
   background: var(--color-panel);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 24px 24px 22px;
+  border-radius: var(--radius-md);
+  padding: 24px;
 }
 
 fieldset {
@@ -496,12 +499,12 @@ select {
 
 select:disabled {
   color: var(--color-muted);
-  background-color: var(--color-bg);
+  background-color: var(--color-subtle);
   cursor: not-allowed;
 }
 
 input[type="number"][readonly] {
-  background: var(--color-bg);
+  background: var(--color-subtle);
   color: var(--color-text);
 }
 
@@ -579,7 +582,7 @@ input:focus-visible {
 
 .radio-group .radio-option:has(input:disabled) {
   color: var(--color-muted);
-  background: var(--color-bg);
+  background: var(--color-subtle);
   cursor: not-allowed;
 }
 
@@ -712,7 +715,7 @@ input:focus-visible {
 }
 
 .counter-btn:disabled {
-  background: var(--color-bg);
+  background: var(--color-subtle);
   border-color: var(--color-border);
   color: var(--color-border-strong);
   cursor: not-allowed;
@@ -720,7 +723,7 @@ input:focus-visible {
 
 .counter-btn:disabled:hover,
 .counter-btn:disabled:active {
-  background: var(--color-bg);
+  background: var(--color-subtle);
   border-color: var(--color-border);
   color: var(--color-border-strong);
   transform: none;
@@ -779,7 +782,7 @@ input:focus-visible {
 
 .promotion-btn:disabled {
   border-color: var(--color-border);
-  background: var(--color-bg);
+  background: var(--color-subtle);
   color: var(--color-muted);
   cursor: not-allowed;
 }
@@ -900,7 +903,7 @@ input:focus-visible {
 .hint-detail {
   margin: -4px 0 10px;
   padding: 10px 12px;
-  background: var(--color-bg);
+  background: var(--color-subtle);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
 }
@@ -1122,7 +1125,7 @@ input:focus-visible {
   padding: 14px 16px;
   border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: var(--color-bg);
+  background: var(--color-subtle);
   text-align: left;
   font-size: 0.875rem;
   color: var(--color-muted);
