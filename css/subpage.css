@@ -36,7 +36,12 @@ html {
   opacity: 0.65;
 }
 
+/* パンくずの各リンクも独立した操作対象なので、
+   WCAG 2.2 達成基準 2.5.8 の24pxを満たす高さを確保する。 */
 .breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--color-primary);
   font-weight: 600;
   text-decoration: none;

@@ -37,7 +37,13 @@
   font-size: 0.875rem;
 }
 
+/* 目次の各項目は独立した操作対象なので、WCAG 2.2 達成基準 2.5.8 の
+   24pxを満たす高さを持たせる（文章中のインラインリンクではないため
+   「インライン」の例外には当たらない）。 */
 .toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--color-primary-dark);
   text-decoration: none;
 }

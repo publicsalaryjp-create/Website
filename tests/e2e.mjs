@@ -407,10 +407,10 @@ await checkNoConsoleErrors(
   await page.goto(`${base}/index.html`);
   await page.waitForTimeout(500);
   await goToDetailedTab(page);
-  const plusTen = page.getByRole("button", { name: "平日通常の時間外勤務を10時間増やす", exact: true });
-  const plusOne = page.getByRole("button", { name: "平日通常の時間外勤務を1時間増やす", exact: true });
-  const minusOne = page.getByRole("button", { name: "平日通常の時間外勤務を1時間減らす", exact: true });
-  const minusTen = page.getByRole("button", { name: "平日通常の時間外勤務を10時間減らす", exact: true });
+  const plusTen = page.getByRole("button", { name: "平日通常の時間外勤務を10時間増やす" });
+  const plusOne = page.getByRole("button", { name: "平日通常の時間外勤務を1時間増やす" });
+  const minusOne = page.getByRole("button", { name: "平日通常の時間外勤務を1時間減らす" });
+  const minusTen = page.getByRole("button", { name: "平日通常の時間外勤務を10時間減らす" });
   const buttonCount = (await plusTen.count()) + (await plusOne.count()) + (await minusOne.count()) + (await minusTen.count());
   await plusTen.click();
   await plusOne.click();
@@ -644,10 +644,10 @@ await checkNoConsoleErrors(
   await selectMeritGrade(page, "june", "good");
   const goodMin = await page.getAttribute("#merit-rate-june", "min");
   const goodMax = await page.getAttribute("#merit-rate-june", "max");
-  const decreaseTenButton = page.getByRole("button", { name: "6月期の成績率を10ポイント下げる", exact: true });
-  const decreaseOneButton = page.getByRole("button", { name: "6月期の成績率を1ポイント下げる", exact: true });
-  const increaseOneButton = page.getByRole("button", { name: "6月期の成績率を1ポイント上げる", exact: true });
-  const increaseTenButton = page.getByRole("button", { name: "6月期の成績率を10ポイント上げる", exact: true });
+  const decreaseTenButton = page.getByRole("button", { name: "6月期の成績率を10ポイント下げる" });
+  const decreaseOneButton = page.getByRole("button", { name: "6月期の成績率を1ポイント下げる" });
+  const increaseOneButton = page.getByRole("button", { name: "6月期の成績率を1ポイント上げる" });
+  const increaseTenButton = page.getByRole("button", { name: "6月期の成績率を10ポイント上げる" });
   const rateButtonCount =
     (await decreaseTenButton.count()) +
     (await decreaseOneButton.count()) +

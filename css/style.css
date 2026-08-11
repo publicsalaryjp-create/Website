@@ -288,7 +288,12 @@ button {
   }
 }
 
+/* サイト名はトップページへのリンクを兼ねる操作対象なので、
+   WCAG 2.2 達成基準 2.5.8 の24pxを満たす高さを確保する。 */
 .site-header h1 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: inherit;
   text-decoration: none;
 }
@@ -341,6 +346,12 @@ button {
   grid-template-columns: 1.3fr 1fr;
   gap: 22px;
   align-items: start;
+}
+
+/* グリッドの子は既定でmin-width:autoとなり、中身の最小幅より縮まない。
+   そのため狭い画面（320px）で枠がはみ出す。明示的に0にして縮められるようにする。 */
+.layout > * {
+  min-width: 0;
 }
 
 @media (max-width: 760px) {
@@ -433,6 +444,10 @@ button {
 }
 
 .link-button {
+  /* 文章から独立した操作なので、WCAG 2.5.8の24pxを満たす高さを確保する */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   padding: 0;
   border: none;
   background: none;
@@ -776,6 +791,9 @@ input:focus-visible {
   flex: 0 1 50px;
   width: 50px;
   min-width: 0;
+  /* 枠は親の.counter-valueが持つが、入力欄自体もポインタの操作対象なので
+     WCAG 2.2 達成基準 2.5.8 の24pxを満たす高さを確保する。 */
+  min-height: 24px;
   padding: 0;
   border: none;
   background: transparent;
@@ -874,6 +892,28 @@ input:focus-visible {
   padding: 0;
   font-size: 0.875rem;
   white-space: nowrap;
+}
+
+/* 320px幅では「−10 −1 [入力] +1 +10」の5つが1行に収まらず、
+   枠が画面からはみ出す（WCAG 1.4.10 リフロー）。狭い画面ではボタンを
+   小さくし、それでも収まらない場合は折り返して縦に伸ばす。
+   ボタンは24x24px以上を保ち、WCAG 2.5.8のターゲットサイズも満たす。 */
+@media (max-width: 400px) {
+  .counter-input {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .merit-rate-buttons .counter-btn,
+  .overtime-buttons .counter-btn,
+  .housing-rent-buttons .counter-btn {
+    flex: 0 0 34px;
+    width: 34px;
+  }
+
+  .counter-value {
+    flex: 1 1 84px;
+  }
 }
 
 .step-buttons {
@@ -1123,11 +1163,15 @@ input:focus-visible {
     display: flex;
     align-items: baseline;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 8px;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
+    /* left/rightの指定に加えてmax-widthを持たせないと、中身の最小幅の分だけ
+       画面より広がり、横スクロールが発生する（WCAG 1.4.10 リフロー）。 */
+    max-width: 100%;
     z-index: 100;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     background: var(--color-hero-bg);
@@ -1152,6 +1196,15 @@ input:focus-visible {
   body {
     padding-bottom: calc(52px + env(safe-area-inset-bottom));
   }
+}
+
+/* キーボードでフォーカスを移したとき、ブラウザは対象を画面内へスクロールするが、
+   画面下部に固定表示している要素（年収バー・先頭へ戻る）の下に潜り込みうる。
+   スクロール時に確保する余白を指定して、フォーカスした要素が隠れないようにする
+   （WCAG 2.2 達成基準 2.4.11 隠されないフォーカス）。 */
+html {
+  scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  scroll-padding-top: 16px;
 }
 
 .result-detail-heading {
@@ -1326,6 +1379,8 @@ input:focus-visible {
 .share-btn {
   display: inline-flex;
   align-items: center;
+  /* WCAG 2.2 達成基準 2.5.8 ターゲットのサイズ(最低限)を満たす高さを確保する */
+  min-height: 24px;
   gap: 6px;
   padding: 8px 16px;
   border-radius: 999px;

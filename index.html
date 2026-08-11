@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>国家公務員給与計算機｜人事院勧告後の給与を試算</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2321568f'/%3E%3Ctext x='16' y='23' font-family='Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3E%C2%A5%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/dads-tokens.css?v=20260811-1">
-<link rel="stylesheet" href="css/style.css?v=20260811-8">
+<link rel="stylesheet" href="css/style.css?v=20260811-11">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -63,9 +63,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <legend>役職・年齢の目安</legend>
         <div class="field">
           <div class="counter-input">
-            <button type="button" class="counter-btn" data-target="simple-role-level" data-delta="-1" aria-label="下げる">−</button>
+            <button type="button" class="counter-btn" data-target="simple-role-level" data-delta="-1" aria-label="− 下げる">−</button>
             <select id="simple-role-level" name="simple-role-level" class="select-center"></select>
-            <button type="button" class="counter-btn" data-target="simple-role-level" data-delta="1" aria-label="上げる">＋</button>
+            <button type="button" class="counter-btn" data-target="simple-role-level" data-delta="1" aria-label="＋ 上げる">＋</button>
           </div>
           <p class="hint regional-rate-status" id="simple-role-level-status" aria-live="polite"></p>
           <p class="hint">人事院公表の代表的な役職・年齢のモデル給与を参考に設定しています。</p>
@@ -98,9 +98,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="field">
             <label for="simple-dependent-count">扶養家族の人数（お子さまなど）</label>
             <div class="counter-input">
-              <button type="button" class="counter-btn" data-target="simple-dependent-count" data-delta="-1" aria-label="減らす">−</button>
+              <button type="button" class="counter-btn" data-target="simple-dependent-count" data-delta="-1" aria-label="− 減らす">−</button>
               <select id="simple-dependent-count" name="simple-dependent-count" class="select-center"></select>
-              <button type="button" class="counter-btn" data-target="simple-dependent-count" data-delta="1" aria-label="増やす">＋</button>
+              <button type="button" class="counter-btn" data-target="simple-dependent-count" data-delta="1" aria-label="＋ 増やす">＋</button>
             </div>
             <p class="hint">1人あたり13,000円で概算します（実際の金額は年齢・続柄により異なります）。</p>
           </div>
@@ -117,16 +117,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <label for="simple-overtime-hours">月あたりの残業時間（目安）</label>
             <div class="counter-input overtime-input">
               <div class="overtime-buttons">
-                <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="-10" aria-label="残業時間を10時間減らす">−10</button>
-                <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="-1" aria-label="残業時間を1時間減らす">−1</button>
+                <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="-10" aria-label="−10 残業時間を10時間減らす">−10</button>
+                <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="-1" aria-label="−1 残業時間を1時間減らす">−1</button>
               </div>
               <div class="counter-value">
                 <input type="number" id="simple-overtime-hours" name="simple-overtime-hours" min="0" step="1" value="0" size="3">
                 <span class="counter-unit" aria-hidden="true">時間</span>
               </div>
               <div class="overtime-buttons">
-                <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="1" aria-label="残業時間を1時間増やす">+1</button>
-                <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="10" aria-label="残業時間を10時間増やす">+10</button>
+                <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="1" aria-label="+1 残業時間を1時間増やす">+1</button>
+                <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="10" aria-label="+10 残業時間を10時間増やす">+10</button>
               </div>
             </div>
             <p class="hint">平日の時間外勤務（割増125%）として概算します。</p>
@@ -197,17 +197,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="field" id="grade-field">
         <label for="grade">職務の級</label>
         <div class="counter-input">
-          <button type="button" class="counter-btn" data-target="grade" data-delta="-1" aria-label="級を下げる">−</button>
+          <button type="button" class="counter-btn" data-target="grade" data-delta="-1" aria-label="− 級を下げる">−</button>
           <select id="grade" name="grade"></select>
-          <button type="button" class="counter-btn" data-target="grade" data-delta="1" aria-label="級を上げる">＋</button>
+          <button type="button" class="counter-btn" data-target="grade" data-delta="1" aria-label="＋ 級を上げる">＋</button>
         </div>
       </div>
       <div class="field">
         <label for="step">号俸</label>
         <div class="counter-input">
-          <button type="button" class="counter-btn" data-target="step" data-delta="-1" aria-label="号俸を下げる">−</button>
+          <button type="button" class="counter-btn" data-target="step" data-delta="-1" aria-label="− 号俸を下げる">−</button>
           <select id="step" name="step"></select>
-          <button type="button" class="counter-btn" data-target="step" data-delta="1" aria-label="号俸を上げる">＋</button>
+          <button type="button" class="counter-btn" data-target="step" data-delta="1" aria-label="＋ 号俸を上げる">＋</button>
         </div>
         <div class="step-buttons" id="step-buttons" role="group" aria-label="昇給シミュレーション">
           <button type="button" class="step-btn" data-delta="-8">-8</button>
@@ -237,7 +237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </label>
         </div>
         <div class="hint-toggle" id="special-adjustment-detail-toggle" hidden>
-          <button type="button" class="hint-toggle-btn" data-target="detail-special-adjustment" aria-expanded="false" aria-controls="detail-special-adjustment" aria-label="詳しい説明を表示">？</button>
+          <button type="button" class="hint-toggle-btn" data-target="detail-special-adjustment" aria-expanded="false" aria-controls="detail-special-adjustment" aria-label="？ 詳しい説明を表示">？</button>
         </div>
         <p class="hint hint-detail" id="detail-special-adjustment" hidden>
           俸給の特別調整額は、課室長級等の管理監督職員に、超過勤務手当に代えて支給される
@@ -290,7 +290,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <fieldset>
       <legend>
         扶養手当
-        <button type="button" class="hint-toggle-btn" data-target="detail-parent-allowance" aria-expanded="false" aria-controls="detail-parent-allowance" aria-label="扶養する父母等の数の詳しい説明を表示">？</button>
+        <button type="button" class="hint-toggle-btn" data-target="detail-parent-allowance" aria-expanded="false" aria-controls="detail-parent-allowance" aria-label="？ 扶養する父母等の数の詳しい説明を表示">？</button>
       </legend>
       <p class="hint hint-detail" id="detail-parent-allowance" hidden>
         扶養する父母等の数の手当額について: 行政職俸給表(一)8級職員等は3,500円に減額され、
@@ -303,27 +303,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="field">
           <label for="child-under15-count">扶養する子の数（15歳以下）</label>
           <div class="counter-input">
-            <button type="button" class="counter-btn" data-target="child-under15-count" data-delta="-1" aria-label="減らす">−</button>
+            <button type="button" class="counter-btn" data-target="child-under15-count" data-delta="-1" aria-label="− 減らす">−</button>
             <select id="child-under15-count" name="child-under15-count" class="select-center"></select>
-            <button type="button" class="counter-btn" data-target="child-under15-count" data-delta="1" aria-label="増やす">＋</button>
+            <button type="button" class="counter-btn" data-target="child-under15-count" data-delta="1" aria-label="＋ 増やす">＋</button>
           </div>
           <p class="hint">1人あたり13,000円</p>
         </div>
         <div class="field">
           <label for="child-16to22-count">扶養する子の数（16歳以上22歳以下）</label>
           <div class="counter-input">
-            <button type="button" class="counter-btn" data-target="child-16to22-count" data-delta="-1" aria-label="減らす">−</button>
+            <button type="button" class="counter-btn" data-target="child-16to22-count" data-delta="-1" aria-label="− 減らす">−</button>
             <select id="child-16to22-count" name="child-16to22-count" class="select-center"></select>
-            <button type="button" class="counter-btn" data-target="child-16to22-count" data-delta="1" aria-label="増やす">＋</button>
+            <button type="button" class="counter-btn" data-target="child-16to22-count" data-delta="1" aria-label="＋ 増やす">＋</button>
           </div>
           <p class="hint">1人あたり18,000円</p>
         </div>
         <div class="field" id="parent-count-field">
           <label for="parent-count">扶養する父母等の数</label>
           <div class="counter-input">
-            <button type="button" class="counter-btn" data-target="parent-count" data-delta="-1" aria-label="減らす">−</button>
+            <button type="button" class="counter-btn" data-target="parent-count" data-delta="-1" aria-label="− 減らす">−</button>
             <select id="parent-count" name="parent-count" class="select-center"></select>
-            <button type="button" class="counter-btn" data-target="parent-count" data-delta="1" aria-label="増やす">＋</button>
+            <button type="button" class="counter-btn" data-target="parent-count" data-delta="1" aria-label="＋ 増やす">＋</button>
           </div>
           <p class="hint" id="parent-allowance-hint"></p>
         </div>
@@ -338,7 +338,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div id="housing-fields">
         <div class="hint-toggle">
           <p class="hint hint-short">借家・借間のみ対象。家賃16,000円超から支給され、最大28,000円です。</p>
-          <button type="button" class="hint-toggle-btn" data-target="detail-housing" aria-expanded="false" aria-controls="detail-housing" aria-label="詳しい説明を表示">？</button>
+          <button type="button" class="hint-toggle-btn" data-target="detail-housing" aria-expanded="false" aria-controls="detail-housing" aria-label="？ 詳しい説明を表示">？</button>
         </div>
         <p class="hint hint-detail" id="detail-housing" hidden>
           借家・借間に居住している場合に支給されます。持ち家の場合は支給されません。
@@ -360,16 +360,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label for="housing-rent">家賃（月額・円）</label>
           <div class="counter-input housing-rent-input">
             <div class="housing-rent-buttons">
-              <button type="button" class="counter-btn" data-target="housing-rent" data-delta="-10000" aria-label="家賃を1万円減らす">−1万</button>
-              <button type="button" class="counter-btn" data-target="housing-rent" data-delta="-1000" aria-label="家賃を1千円減らす">−1千</button>
+              <button type="button" class="counter-btn" data-target="housing-rent" data-delta="-10000" aria-label="−1万 家賃を1万円減らす">−1万</button>
+              <button type="button" class="counter-btn" data-target="housing-rent" data-delta="-1000" aria-label="−1千 家賃を1千円減らす">−1千</button>
             </div>
             <div class="counter-value">
               <input type="number" id="housing-rent" name="housing-rent" min="0" step="1000" value="0" size="6">
               <span class="counter-unit" aria-hidden="true">円</span>
             </div>
             <div class="housing-rent-buttons">
-              <button type="button" class="counter-btn" data-target="housing-rent" data-delta="1000" aria-label="家賃を1千円増やす">+1千</button>
-              <button type="button" class="counter-btn" data-target="housing-rent" data-delta="10000" aria-label="家賃を1万円増やす">+1万</button>
+              <button type="button" class="counter-btn" data-target="housing-rent" data-delta="1000" aria-label="+1千 家賃を1千円増やす">+1千</button>
+              <button type="button" class="counter-btn" data-target="housing-rent" data-delta="10000" aria-label="+1万 家賃を1万円増やす">+1万</button>
             </div>
           </div>
           <p class="hint" id="housing-amount-hint"></p>
@@ -400,7 +400,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <legend>超過勤務手当（残業代）</legend>
       <div class="hint-toggle">
         <p class="hint hint-short">平日125%・深夜150%・休日135%・休日深夜160%（月60時間超は割増）</p>
-        <button type="button" class="hint-toggle-btn" data-target="detail-overtime" aria-expanded="false" aria-controls="detail-overtime" aria-label="詳しい説明を表示">？</button>
+        <button type="button" class="hint-toggle-btn" data-target="detail-overtime" aria-expanded="false" aria-controls="detail-overtime" aria-label="？ 詳しい説明を表示">？</button>
       </div>
       <p class="hint hint-detail" id="detail-overtime" hidden>
         時間単価 = （俸給+俸給に対する地域手当）×12か月 ÷ 年間所定勤務時間（週38時間45分×52週）。
@@ -416,16 +416,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label for="ot-weekday-normal">平日の時間外勤務（22時〜翌5時を除く）</label>
           <div class="counter-input overtime-input">
             <div class="overtime-buttons">
-              <button type="button" class="counter-btn" data-target="ot-weekday-normal" data-delta="-10" aria-label="平日通常の時間外勤務を10時間減らす">−10</button>
-              <button type="button" class="counter-btn" data-target="ot-weekday-normal" data-delta="-1" aria-label="平日通常の時間外勤務を1時間減らす">−1</button>
+              <button type="button" class="counter-btn" data-target="ot-weekday-normal" data-delta="-10" aria-label="−10 平日通常の時間外勤務を10時間減らす">−10</button>
+              <button type="button" class="counter-btn" data-target="ot-weekday-normal" data-delta="-1" aria-label="−1 平日通常の時間外勤務を1時間減らす">−1</button>
             </div>
             <div class="counter-value">
               <input type="number" id="ot-weekday-normal" name="ot-weekday-normal" min="0" step="1" value="0" size="3">
               <span class="counter-unit" aria-hidden="true">時間</span>
             </div>
             <div class="overtime-buttons">
-              <button type="button" class="counter-btn" data-target="ot-weekday-normal" data-delta="1" aria-label="平日通常の時間外勤務を1時間増やす">+1</button>
-              <button type="button" class="counter-btn" data-target="ot-weekday-normal" data-delta="10" aria-label="平日通常の時間外勤務を10時間増やす">+10</button>
+              <button type="button" class="counter-btn" data-target="ot-weekday-normal" data-delta="1" aria-label="+1 平日通常の時間外勤務を1時間増やす">+1</button>
+              <button type="button" class="counter-btn" data-target="ot-weekday-normal" data-delta="10" aria-label="+10 平日通常の時間外勤務を10時間増やす">+10</button>
             </div>
           </div>
           <p class="hint" id="ot-weekday-normal-rate-hint"></p>
@@ -434,16 +434,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label for="ot-weekday-night">平日の時間外勤務（22時〜翌5時）</label>
           <div class="counter-input overtime-input">
             <div class="overtime-buttons">
-              <button type="button" class="counter-btn" data-target="ot-weekday-night" data-delta="-10" aria-label="平日深夜の時間外勤務を10時間減らす">−10</button>
-              <button type="button" class="counter-btn" data-target="ot-weekday-night" data-delta="-1" aria-label="平日深夜の時間外勤務を1時間減らす">−1</button>
+              <button type="button" class="counter-btn" data-target="ot-weekday-night" data-delta="-10" aria-label="−10 平日深夜の時間外勤務を10時間減らす">−10</button>
+              <button type="button" class="counter-btn" data-target="ot-weekday-night" data-delta="-1" aria-label="−1 平日深夜の時間外勤務を1時間減らす">−1</button>
             </div>
             <div class="counter-value">
               <input type="number" id="ot-weekday-night" name="ot-weekday-night" min="0" step="1" value="0" size="3">
               <span class="counter-unit" aria-hidden="true">時間</span>
             </div>
             <div class="overtime-buttons">
-              <button type="button" class="counter-btn" data-target="ot-weekday-night" data-delta="1" aria-label="平日深夜の時間外勤務を1時間増やす">+1</button>
-              <button type="button" class="counter-btn" data-target="ot-weekday-night" data-delta="10" aria-label="平日深夜の時間外勤務を10時間増やす">+10</button>
+              <button type="button" class="counter-btn" data-target="ot-weekday-night" data-delta="1" aria-label="+1 平日深夜の時間外勤務を1時間増やす">+1</button>
+              <button type="button" class="counter-btn" data-target="ot-weekday-night" data-delta="10" aria-label="+10 平日深夜の時間外勤務を10時間増やす">+10</button>
             </div>
           </div>
           <p class="hint" id="ot-weekday-night-rate-hint"></p>
@@ -452,16 +452,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label for="ot-holiday-normal">休日の時間外勤務（22時〜翌5時を除く）</label>
           <div class="counter-input overtime-input">
             <div class="overtime-buttons">
-              <button type="button" class="counter-btn" data-target="ot-holiday-normal" data-delta="-10" aria-label="休日通常の時間外勤務を10時間減らす">−10</button>
-              <button type="button" class="counter-btn" data-target="ot-holiday-normal" data-delta="-1" aria-label="休日通常の時間外勤務を1時間減らす">−1</button>
+              <button type="button" class="counter-btn" data-target="ot-holiday-normal" data-delta="-10" aria-label="−10 休日通常の時間外勤務を10時間減らす">−10</button>
+              <button type="button" class="counter-btn" data-target="ot-holiday-normal" data-delta="-1" aria-label="−1 休日通常の時間外勤務を1時間減らす">−1</button>
             </div>
             <div class="counter-value">
               <input type="number" id="ot-holiday-normal" name="ot-holiday-normal" min="0" step="1" value="0" size="3">
               <span class="counter-unit" aria-hidden="true">時間</span>
             </div>
             <div class="overtime-buttons">
-              <button type="button" class="counter-btn" data-target="ot-holiday-normal" data-delta="1" aria-label="休日通常の時間外勤務を1時間増やす">+1</button>
-              <button type="button" class="counter-btn" data-target="ot-holiday-normal" data-delta="10" aria-label="休日通常の時間外勤務を10時間増やす">+10</button>
+              <button type="button" class="counter-btn" data-target="ot-holiday-normal" data-delta="1" aria-label="+1 休日通常の時間外勤務を1時間増やす">+1</button>
+              <button type="button" class="counter-btn" data-target="ot-holiday-normal" data-delta="10" aria-label="+10 休日通常の時間外勤務を10時間増やす">+10</button>
             </div>
           </div>
           <p class="hint" id="ot-holiday-normal-rate-hint"></p>
@@ -470,16 +470,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label for="ot-holiday-night">休日の時間外勤務（22時〜翌5時）</label>
           <div class="counter-input overtime-input">
             <div class="overtime-buttons">
-              <button type="button" class="counter-btn" data-target="ot-holiday-night" data-delta="-10" aria-label="休日深夜の時間外勤務を10時間減らす">−10</button>
-              <button type="button" class="counter-btn" data-target="ot-holiday-night" data-delta="-1" aria-label="休日深夜の時間外勤務を1時間減らす">−1</button>
+              <button type="button" class="counter-btn" data-target="ot-holiday-night" data-delta="-10" aria-label="−10 休日深夜の時間外勤務を10時間減らす">−10</button>
+              <button type="button" class="counter-btn" data-target="ot-holiday-night" data-delta="-1" aria-label="−1 休日深夜の時間外勤務を1時間減らす">−1</button>
             </div>
             <div class="counter-value">
               <input type="number" id="ot-holiday-night" name="ot-holiday-night" min="0" step="1" value="0" size="3">
               <span class="counter-unit" aria-hidden="true">時間</span>
             </div>
             <div class="overtime-buttons">
-              <button type="button" class="counter-btn" data-target="ot-holiday-night" data-delta="1" aria-label="休日深夜の時間外勤務を1時間増やす">+1</button>
-              <button type="button" class="counter-btn" data-target="ot-holiday-night" data-delta="10" aria-label="休日深夜の時間外勤務を10時間増やす">+10</button>
+              <button type="button" class="counter-btn" data-target="ot-holiday-night" data-delta="1" aria-label="+1 休日深夜の時間外勤務を1時間増やす">+1</button>
+              <button type="button" class="counter-btn" data-target="ot-holiday-night" data-delta="10" aria-label="+10 休日深夜の時間外勤務を10時間増やす">+10</button>
             </div>
           </div>
           <p class="hint" id="ot-holiday-night-rate-hint"></p>
@@ -491,7 +491,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <legend>期末・勤勉手当（賞与）</legend>
       <div class="hint-toggle">
         <p class="hint hint-short">期末手当は支給月数、勤勉手当は成績率で計算します（成績区分は6月期・12月期で別々に設定）。</p>
-        <button type="button" class="hint-toggle-btn" data-target="detail-bonus" aria-expanded="false" aria-controls="detail-bonus" aria-label="詳しい説明を表示">？</button>
+        <button type="button" class="hint-toggle-btn" data-target="detail-bonus" aria-expanded="false" aria-controls="detail-bonus" aria-label="？ 詳しい説明を表示">？</button>
       </div>
       <p class="hint hint-detail" id="detail-bonus" hidden>
         期末手当 = 算定基礎額（俸給+扶養手当+これらに対する地域手当+役職段階別加算額+管理職加算額）×職員区分・支給期ごとの支給月数。
@@ -517,13 +517,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label for="merit-rate-june">成績率（6月期・100分率）</label>
         <div class="counter-input merit-rate-input">
           <div class="merit-rate-buttons">
-            <button type="button" class="counter-btn merit-rate-btn" data-period="june" data-delta="-10" aria-label="6月期の成績率を10ポイント下げる">−10</button>
-            <button type="button" class="counter-btn merit-rate-btn" data-period="june" data-delta="-1" aria-label="6月期の成績率を1ポイント下げる">−1</button>
+            <button type="button" class="counter-btn merit-rate-btn" data-period="june" data-delta="-10" aria-label="−10 6月期の成績率を10ポイント下げる">−10</button>
+            <button type="button" class="counter-btn merit-rate-btn" data-period="june" data-delta="-1" aria-label="−1 6月期の成績率を1ポイント下げる">−1</button>
           </div>
           <input type="number" id="merit-rate-june" name="merit-rate-june" min="0" step="0.01">
           <div class="merit-rate-buttons">
-            <button type="button" class="counter-btn merit-rate-btn" data-period="june" data-delta="1" aria-label="6月期の成績率を1ポイント上げる">+1</button>
-            <button type="button" class="counter-btn merit-rate-btn" data-period="june" data-delta="10" aria-label="6月期の成績率を10ポイント上げる">+10</button>
+            <button type="button" class="counter-btn merit-rate-btn" data-period="june" data-delta="1" aria-label="+1 6月期の成績率を1ポイント上げる">+1</button>
+            <button type="button" class="counter-btn merit-rate-btn" data-period="june" data-delta="10" aria-label="+10 6月期の成績率を10ポイント上げる">+10</button>
           </div>
         </div>
       </div>
@@ -534,13 +534,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label for="merit-rate-december">成績率（12月期・100分率）</label>
         <div class="counter-input merit-rate-input">
           <div class="merit-rate-buttons">
-            <button type="button" class="counter-btn merit-rate-btn" data-period="december" data-delta="-10" aria-label="12月期の成績率を10ポイント下げる">−10</button>
-            <button type="button" class="counter-btn merit-rate-btn" data-period="december" data-delta="-1" aria-label="12月期の成績率を1ポイント下げる">−1</button>
+            <button type="button" class="counter-btn merit-rate-btn" data-period="december" data-delta="-10" aria-label="−10 12月期の成績率を10ポイント下げる">−10</button>
+            <button type="button" class="counter-btn merit-rate-btn" data-period="december" data-delta="-1" aria-label="−1 12月期の成績率を1ポイント下げる">−1</button>
           </div>
           <input type="number" id="merit-rate-december" name="merit-rate-december" min="0" step="0.01">
           <div class="merit-rate-buttons">
-            <button type="button" class="counter-btn merit-rate-btn" data-period="december" data-delta="1" aria-label="12月期の成績率を1ポイント上げる">+1</button>
-            <button type="button" class="counter-btn merit-rate-btn" data-period="december" data-delta="10" aria-label="12月期の成績率を10ポイント上げる">+10</button>
+            <button type="button" class="counter-btn merit-rate-btn" data-period="december" data-delta="1" aria-label="+1 12月期の成績率を1ポイント上げる">+1</button>
+            <button type="button" class="counter-btn merit-rate-btn" data-period="december" data-delta="10" aria-label="+10 12月期の成績率を10ポイント上げる">+10</button>
           </div>
         </div>
       </div>
@@ -604,11 +604,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="share-links">
   <span class="share-links__label">このページをシェアする</span>
-  <a class="share-btn share-btn--x" href="https://twitter.com/intent/tweet?text=%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%8B%99%E5%93%A1%E7%B5%A6%E4%B8%8E%E8%A8%88%E7%AE%97%E6%A9%9F%EF%BD%9C%E4%BA%BA%E4%BA%8B%E9%99%A2%E5%8B%A7%E5%91%8A%E5%BE%8C%E3%81%AE%E7%B5%A6%E4%B8%8E%E3%82%92%E8%A9%A6%E7%AE%97&url=https%3A%2F%2Fwww.koumuin-kyuyo.com%2F" target="_blank" rel="noopener" aria-label="Xでシェアする">
+  <a class="share-btn share-btn--x" href="https://twitter.com/intent/tweet?text=%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%8B%99%E5%93%A1%E7%B5%A6%E4%B8%8E%E8%A8%88%E7%AE%97%E6%A9%9F%EF%BD%9C%E4%BA%BA%E4%BA%8B%E9%99%A2%E5%8B%A7%E5%91%8A%E5%BE%8C%E3%81%AE%E7%B5%A6%E4%B8%8E%E3%82%92%E8%A9%A6%E7%AE%97&url=https%3A%2F%2Fwww.koumuin-kyuyo.com%2F" target="_blank" rel="noopener" aria-label="Xでポスト">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
     Xでポスト
   </a>
-  <a class="share-btn share-btn--line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.koumuin-kyuyo.com%2F" target="_blank" rel="noopener" aria-label="LINEでシェアする">
+  <a class="share-btn share-btn--line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.koumuin-kyuyo.com%2F" target="_blank" rel="noopener" aria-label="LINEで送る">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.4 3 10.6c0 2.6 1.6 4.9 4 6.3-.1.9-.5 2.2-.9 3.1 1.5-.4 3-1.1 3.9-1.7.6.1 1.3.2 2 .2 5.1 0 9-3.4 9-7.9S17.1 3 12 3z" fill="currentColor"/></svg>
     LINEで送る
   </a>
