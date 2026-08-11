@@ -9,7 +9,7 @@ html {
 }
 
 .breadcrumb {
-  width: min(100% - 48px, var(--subpage-max-width, 730px));
+  width: min(100% - 48px, var(--subpage-max-width, var(--measure)));
   margin: 16px auto 0;
   color: var(--color-muted);
   font-size: 0.875rem;
@@ -58,7 +58,7 @@ html {
 /* グリッドのgapで等間隔に並べると、見出しの前後で余白の強弱がつけられない。
    ブロックレイアウトにして、縦のリズムは見出しのマージンに任せる。 */
 .subpage-layout {
-  width: min(100% - 48px, var(--subpage-max-width, 730px));
+  width: min(100% - 48px, var(--subpage-max-width, var(--measure)));
   margin: 0 auto 96px;
   display: block;
 }

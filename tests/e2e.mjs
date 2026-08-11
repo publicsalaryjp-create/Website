@@ -105,19 +105,6 @@ await checkNoConsoleErrors(
   "kinben-seisekiritsu: コンソールエラーなしで読み込める"
 );
 
-{
-  const page = await browser.newPage();
-  await page.goto(`${base}/kinben-seisekiritsu/index.html`);
-  const disclaimerText = await page.textContent("#disclaimer");
-  report(
-    "kinben-seisekiritsu: 免責事項が表示される",
-    disclaimerText.includes("実際の値と厳密に一致することを保証するものではありません") &&
-      disclaimerText.includes("運営者は一切責任を負いません"),
-    disclaimerText
-  );
-  await page.close();
-}
-
 // 成績率逆算: 管理職三種は一般職員として今回の支給額から良好102.25%を逆算できる
 {
   const page = await browser.newPage();

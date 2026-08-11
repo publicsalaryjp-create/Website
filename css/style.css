@@ -2,14 +2,14 @@
  * デザインシステム
  * デジタル庁デザインシステム（DADS）に準拠する。色の実体はcss/dads-tokens.cssの
  * プリミティブトークンに集約し、ここではサイト内での意味づけ（セマンティック
- * トークン）だけを定義する。色を変えたい場合は、参照するDADSトークンを
- * 差し替えることで、DADSのパレットから外れないようにしている。
+ * トークン）だけを定義する。アクセシビリティに関わる機能色はDADSトークンを
+ * 利用し、サイトの印象を決める背景色などは独自の値を定義している。
  * 本文のタイポグラフィはDADS標準の16px / 行送り1.7 / 字間0.02emに合わせる。
  */
 :root {
-  /* 面・境界: デジタル庁サイトに倣い、ページ地色は白。面を色で区切らず余白で区切る。
-     --color-subtle は表や数式など「一段引っ込める」箇所にだけ使う。 */
-  --color-bg: var(--color-neutral-white);
+  /* 面・境界: ページ地色には独自のウォームグレーを使い、DADSの白地と印象を分ける。
+     入力欄やカードは白のまま残し、操作領域との境界を穏やかに示す。 */
+  --color-bg: #f7f6f2;
   --color-subtle: var(--color-neutral-solid-gray-50);
   --color-panel: var(--color-neutral-white);
   /* 罫線は2種類を使い分ける。
@@ -61,7 +61,7 @@
   --letter-spacing-body: 0.02em;
 
   /* 1行の長さ（測度）の上限。長すぎる行は視線の戻りが難しく可読性を下げる。 */
-  --measure: 730px;
+  --measure: 1040px;
 
   --transition-fast: 120ms ease;
 }
@@ -307,7 +307,7 @@ button {
 /* ---------------------------------------------------------------------- */
 
 .disclaimer {
-  max-width: 760px;
+  max-width: var(--measure);
   margin: 22px auto;
   padding: 14px 16px;
   border: 1px solid var(--color-border);
@@ -339,7 +339,7 @@ button {
 /* ---------------------------------------------------------------------- */
 
 .layout {
-  max-width: 1000px;
+  max-width: var(--measure);
   margin: 0 auto 40px;
   padding: 0 20px;
   display: grid;
@@ -367,7 +367,7 @@ button {
 .mode-tabs {
   display: flex;
   gap: 8px;
-  max-width: 1000px;
+  max-width: var(--measure);
   margin: 28px auto 20px;
   padding: 0 20px;
 }
@@ -1298,15 +1298,23 @@ html {
 /* ---------------------------------------------------------------------- */
 
 .site-footer {
-  max-width: 760px;
-  margin: 22px auto 36px;
-  padding: 14px 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  background: var(--color-subtle);
+  max-width: var(--measure);
+  margin: 64px auto 40px;
+  padding: 0 24px;
+  border: 0;
+  background: transparent;
   text-align: left;
   font-size: 0.875rem;
   color: var(--color-muted);
+}
+
+/* 情報を持つフッターは、デジタル庁サイトと同様に箱で囲わず、
+   見出しと内容をグリッドで整理する。 */
+.site-footer:not(.compact-footer) {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr);
+  column-gap: 48px;
+  row-gap: 16px;
 }
 
 .site-footer a {
@@ -1322,16 +1330,16 @@ html {
 }
 
 .footer-heading {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
   color: var(--color-text);
-  margin: 0 0 12px;
+  margin: 0;
 }
 
 .link-list {
   list-style: disc;
   padding-left: 1.25em;
-  margin: 0 0 16px;
+  margin: 0;
 }
 
 .link-list li {
@@ -1343,16 +1351,46 @@ html {
 }
 
 .footer-note {
-  max-width: 720px;
+  grid-column: 2;
   margin: 0;
+  line-height: 1.7;
 }
 
 .footer-copyright {
-  max-width: 720px;
-  margin: 12px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-border);
+  grid-column: 1 / -1;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
   font-size: 0.875rem;
+}
+
+/* 著作権表示だけの簡易フッターは、本文の終端に静かに置く。 */
+.compact-footer {
+  margin-top: 64px;
+}
+
+.compact-footer .footer-copyright {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .site-footer {
+    margin-top: 48px;
+    padding: 0 24px;
+  }
+
+  .site-footer:not(.compact-footer) {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+  .footer-note {
+    grid-column: 1;
+  }
+
+  .footer-copyright {
+    margin-top: 20px;
+  }
 }
 
 /* ---------------------------------------------------------------------- */
@@ -1360,7 +1398,7 @@ html {
 /* ---------------------------------------------------------------------- */
 
 .share-links {
-  max-width: 760px;
+  max-width: var(--measure);
   margin: 22px auto 0;
   padding: 0 16px;
   display: flex;

@@ -1,81 +1,83 @@
 .about-layout {
-  --subpage-max-width: 730px;
+  --subpage-max-width: var(--measure);
+}
+
+/* デジタル庁の本文ページと同様に、ページタイトルと更新日だけを
+   独立した導入部として置き、その後は枠のない本文を続ける。 */
+.page-title .page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 24px 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.about-layout > .page-title + .content-section {
+  margin-top: 64px;
 }
 
 .content-section {
   scroll-margin-top: 16px;
 }
 
+.content-section + .content-section {
+  margin-top: 64px;
+}
+
 .content-section h2 {
+  margin-bottom: 24px;
   color: var(--color-text);
 }
 
+.content-section h3 {
+  margin: 40px 0 12px;
+  color: var(--color-text);
+}
+
+.content-section h2 + h3 {
+  margin-top: 0;
+}
+
 .content-section p {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   font-size: 1rem;
+  line-height: 1.85;
 }
 
 .content-section p:last-child {
   margin-bottom: 0;
 }
 
-.content-section ul {
-  margin: 0 0 14px;
-  padding-left: 1.2em;
-  font-size: 1rem;
+.content-section a {
+  font-weight: 600;
 }
 
-.content-section ul:last-child {
-  margin-bottom: 0;
-}
-
-.content-section li {
-  margin-bottom: 8px;
-}
-
-.content-section li:last-child {
-  margin-bottom: 0;
-}
-
-/* 3つの特徴は並列する独立した項目なので、1つずつ枠で囲む
-   （枠の見た目はstyle.cssの.item-frame群にまとめている）。 */
-.feature-list {
-  list-style: none;
-  margin: var(--space-block) 0 0;
-  padding-left: 0;
-  display: flex;
-  flex-direction: column;
-  gap: calc(24 / 16 * 1rem);
-}
-
-.feature-list li {
-  margin-bottom: 0;
-}
-
-.content-section .feature-list .feature-title {
-  margin: 0 0 4px;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.content-section .feature-list .feature-desc {
-  margin: 0;
+/* 各機能への単独リンクは、文字列だけでなく十分な高さをクリックできるようにする。 */
+.content-section p > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .notes-list {
-  list-style: disc;
   margin: 0;
-  padding-left: 1.2em;
-  font-size: 0.875rem;
-  color: var(--color-muted);
-  line-height: 1.55;
+  padding-left: 1.4em;
+  font-size: 1rem;
+  line-height: 1.85;
 }
 
-.notes-list li {
-  margin-bottom: 5px;
+.notes-list li + li {
+  margin-top: 8px;
 }
 
-.notes-list li:last-child {
-  margin-bottom: 0;
+@media (max-width: 560px) {
+  .about-layout > .page-title + .content-section,
+  .content-section + .content-section {
+    margin-top: 48px;
+  }
+
+  .content-section h3 {
+    margin-top: 32px;
+  }
 }

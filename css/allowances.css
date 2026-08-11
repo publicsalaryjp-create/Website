@@ -1,5 +1,5 @@
 .allowances-layout {
-  --subpage-max-width: 730px;
+  --subpage-max-width: var(--measure);
 }
 
 .section-heading p a {
