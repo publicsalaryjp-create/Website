@@ -2,8 +2,8 @@
   --subpage-max-width: var(--measure);
 }
 
-/* デジタル庁の本文ページと同様に、ページタイトルと更新日だけを
-   独立した導入部として置き、その後は枠のない本文を続ける。 */
+/* ページタイトルと更新日だけを独立した導入部として置き、
+   その後は枠のない本文を続ける。 */
 .page-title .page-meta {
   display: flex;
   flex-wrap: wrap;

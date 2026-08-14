@@ -9,8 +9,7 @@ html {
 }
 
 .breadcrumb {
-  width: min(100% - 48px, var(--subpage-max-width, var(--measure)));
-  margin: 16px auto 0;
+  margin: 16px 0 0;
   color: var(--color-muted);
   font-size: 0.875rem;
 }
@@ -57,9 +56,11 @@ html {
 
 /* グリッドのgapで等間隔に並べると、見出しの前後で余白の強弱がつけられない。
    ブロックレイアウトにして、縦のリズムは見出しのマージンに任せる。 */
+/* トップページのナビ・モード切替と同じ max-width + 左右20px に揃える。 */
 .subpage-layout {
-  width: min(100% - 48px, var(--subpage-max-width, var(--measure)));
+  max-width: var(--subpage-max-width, var(--measure));
   margin: 0 auto 96px;
+  padding: 0 20px;
   display: block;
 }
 
@@ -68,8 +69,7 @@ html {
 }
 
 /* 各ページの先頭に置く見出しはそのページの表題にあたるため、
-   セクション見出し（H2相当）より一段大きくして階層を明示する。
-   デジタル庁サイトの本文ページも、表題の上に大きく余白を取っている。 */
+   セクション見出し（H2相当）より一段大きくして階層を明示する。 */
 .subpage-layout > .section-heading:first-of-type > h2 {
   margin-top: 40px;
   font-size: var(--font-size-h1);
@@ -118,6 +118,12 @@ html {
 @media (max-width: 680px) {
   .subpage-layout {
     margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .subpage-layout {
+    padding: 0 16px;
   }
 }
 

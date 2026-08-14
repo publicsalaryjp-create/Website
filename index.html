@@ -10,11 +10,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="国家公務員の月給と年収を概算するシミュレーターです。人事院勧告を踏まえた給与額や現行との差額も、かんたんに試算できます。">
+<meta name="description" content="国家公務員の月給と年収を試算するシミュレーターです。人事院勧告を踏まえた給与額や現行との差額も、かんたんに試算できます。">
 <title>国家公務員給与計算機｜人事院勧告後の給与を試算</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2321568f'/%3E%3Ctext x='16' y='23' font-family='Hiragino Kaku Gothic ProN,Noto Sans JP,sans-serif' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3E%C2%A5%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/dads-tokens.css?v=20260811-1">
-<link rel="stylesheet" href="css/style.css?v=20260811-16">
+<link rel="stylesheet" href="css/style.css?v=20260811-30">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -22,17 +22,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="mobile-floating-result" id="mobile-floating-result" aria-live="polite">
-  <span class="mobile-floating-result-label">年収 概算</span>
+  <span class="mobile-floating-result-label">年収 試算</span>
   <span class="mobile-floating-result-value" id="r-annual-floating">-</span>
 </div>
 <header class="site-header">
   <h1>国家公務員給与計算機</h1>
-  <p class="subtitle">月給・賞与・年収の概算計算ツール</p>
+  <p class="subtitle">月給・賞与・年収の試算ツール</p>
 </header>
 <nav class="site-nav" aria-label="サイト内ナビゲーション">
   <a href="index.html" aria-current="page">計算機</a>
   <a href="allowances.html">各種手当の解説</a>
   <a href="kinben-seisekiritsu/">成績率を逆算</a>
+  <a href="column/">コラム</a>
   <a href="about.html">このサイトについて</a>
 </nav>
 
@@ -54,9 +55,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         人事院のモデルケースを参考に設定したパターンから選んで試算できます。
       </p>
 
-      <div class="field">
+      <div class="field field--vintage">
         <span class="field-label-text" id="simple-salary-vintage-label">俸給表のバージョン</span>
-        <div class="radio-group" role="radiogroup" aria-labelledby="simple-salary-vintage-label" id="simple-salary-vintage-group"></div>
+        <div class="radio-group radio-group--filled" role="radiogroup" aria-labelledby="simple-salary-vintage-label" id="simple-salary-vintage-group"></div>
       </div>
 
       <fieldset>
@@ -102,7 +103,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <select id="simple-dependent-count" name="simple-dependent-count" class="select-center"></select>
               <button type="button" class="counter-btn" data-target="simple-dependent-count" data-delta="1" aria-label="＋ 増やす">＋</button>
             </div>
-            <p class="hint">1人あたり13,000円で概算します（実際の金額は年齢・続柄により異なります）。</p>
+            <p class="hint">1人あたり13,000円で試算します（実際の金額は年齢・続柄により異なります）。</p>
           </div>
         </div>
       </fieldset>
@@ -129,7 +130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <button type="button" class="counter-btn" data-target="simple-overtime-hours" data-delta="10" aria-label="+10 残業時間を10時間増やす">+10</button>
               </div>
             </div>
-            <p class="hint">平日の時間外勤務（割増125%）として概算します。</p>
+            <p class="hint">平日の時間外勤務（割増125%）として試算します。</p>
           </div>
         </div>
       </fieldset>
@@ -141,9 +142,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </form>
 
     <section class="panel result-panel" aria-live="polite">
-      <h2 class="result-panel-heading">計算結果（概算）</h2>
+      <h2 class="result-panel-heading">計算結果（試算）</h2>
       <div class="result-hero">
-        <span class="result-hero-label">年収 概算</span>
+        <span class="result-hero-label">年収 試算</span>
         <span class="result-hero-value" id="simple-r-annual-hero">-</span>
         <span class="result-hero-diff" id="simple-r-annual-hero-diff" hidden></span>
       </div>
@@ -170,11 +171,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr><th>期末手当（12月期）</th><td id="simple-r-teishu-december">-</td><td class="result-diff" id="simple-r-teishu-december-diff" hidden></td></tr>
           <tr><th>勤勉手当（12月期）</th><td id="simple-r-kinben-december">-</td><td class="result-diff" id="simple-r-kinben-december-diff" hidden></td></tr>
           <tr><th>賞与（年間合計）</th><td id="simple-r-bonus-annual">-</td><td class="result-diff" id="simple-r-bonus-annual-diff" hidden></td></tr>
-          <tr class="total-row grand-total"><th>年収 概算</th><td id="simple-r-annual">-</td><td class="result-diff" id="simple-r-annual-diff" hidden></td></tr>
+          <tr class="total-row grand-total"><th>年収 試算</th><td id="simple-r-annual">-</td><td class="result-diff" id="simple-r-annual-diff" hidden></td></tr>
         </tbody>
       </table>
       <p class="hint">
-        ※ 俸給表は選んだ役職に応じた行政職俸給表(一)または指定職俸給表、勤務成績は「良好」、住居手当はなしと仮定した概算値です（本府省業務調整手当は本府省の役職を選んだ場合のみ加算）。
+        ※ 俸給表は選んだ役職に応じた行政職俸給表(一)または指定職俸給表、勤務成績は「良好」、住居手当はなしと仮定した試算値です（本府省業務調整手当は本府省の役職を選んだ場合のみ加算）。
         税・社会保険料等控除前の額面金額です。
       </p>
       <p class="hint"><button type="button" class="link-button" id="simple-go-detailed">本格計算モードで詳しく計算する →</button></p>
@@ -183,9 +184,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="layout mode-panel" id="detailed-mode-panel" role="tabpanel" aria-labelledby="tab-detailed" hidden>
   <form id="calc-form" class="panel form-panel">
-    <div class="field">
+    <div class="field field--vintage">
       <span class="field-label-text" id="salary-vintage-label">俸給表のバージョン</span>
-      <div class="radio-group" role="radiogroup" aria-labelledby="salary-vintage-label" id="salary-vintage-group"></div>
+      <div class="radio-group radio-group--filled" role="radiogroup" aria-labelledby="salary-vintage-label" id="salary-vintage-group"></div>
     </div>
     <fieldset>
       <legend>俸給</legend>
@@ -555,7 +556,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="panel result-panel" aria-live="polite">
     <h2 class="result-panel-heading">計算結果</h2>
     <div class="result-hero">
-      <span class="result-hero-label">年収 概算</span>
+      <span class="result-hero-label">年収 試算</span>
       <span class="result-hero-value" id="r-annual-hero">-</span>
       <span class="result-hero-diff" id="r-annual-hero-diff" hidden></span>
     </div>
@@ -583,18 +584,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><th>期末手当（12月期）</th><td id="r-teishu-december">-</td><td class="result-diff" id="r-teishu-december-diff" hidden></td></tr>
         <tr><th>勤勉手当（12月期）</th><td id="r-kinben-december">-</td><td class="result-diff" id="r-kinben-december-diff" hidden></td></tr>
         <tr><th>賞与（年間合計）</th><td id="r-bonus-annual">-</td><td class="result-diff" id="r-bonus-annual-diff" hidden></td></tr>
-        <tr class="total-row grand-total"><th>年収 概算</th><td id="r-annual">-</td><td class="result-diff" id="r-annual-diff" hidden></td></tr>
+        <tr class="total-row grand-total"><th>年収 試算</th><td id="r-annual">-</td><td class="result-diff" id="r-annual-diff" hidden></td></tr>
       </tbody>
     </table>
     <p class="hint" id="ot-warning" hidden>※ 入力された時間外勤務時間（休日を除く）が月60時間を超えています。超過分は割増率150%／深夜175%で計算しています。</p>
-    <p class="hint">※ 税・社会保険料等控除前の額面金額です。年収概算は毎月同じ超過勤務が続くと仮定した概算値です。</p>
+    <p class="hint">※ 税・社会保険料等控除前の額面金額です。年収試算は毎月同じ超過勤務が続くと仮定した試算値です。</p>
   </section>
   </div>
 </main>
 
 <div class="disclaimer" id="disclaimer">
   <strong>ご利用にあたって：</strong>
-  このツールは国家公務員給与の概算シミュレーターであり、計算結果の正確性を保証するものではありません。
+  このツールは国家公務員給与の試算シミュレーターであり、計算結果の正確性を保証するものではありません。
   本ツールを利用したことによって発生した不利益や損害について、運営者は一切責任を負いません。
   <p class="hint disclaimer-note">
     人事院勧告を踏まえた給与の試算に当たっては、6月期・12月期とも勤勉手当の成績率・期末手当の支給月数をいずれも現行の数字から一律+0.0125としています。

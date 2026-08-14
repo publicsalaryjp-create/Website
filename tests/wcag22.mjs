@@ -23,7 +23,7 @@ const root = path.join(__dirname, "..");
 const PORT = 8899;
 const base = `http://127.0.0.1:${PORT}`;
 
-const PAGES = ["/index.html", "/allowances.html", "/about.html", "/kinben-seisekiritsu/index.html"];
+const PAGES = ["/index.html", "/allowances.html", "/about.html", "/kinben-seisekiritsu/index.html", "/column/index.html", "/column/honsho-teate.html"];
 
 let passed = 0;
 const failures = [];
@@ -339,6 +339,7 @@ async function newPage(viewport = { width: 1280, height: 900 }) {
   const cssFiles = [
     ...readdirSync(path.join(root, "css")).map((f) => path.join(root, "css", f)),
     path.join(root, "kinben-seisekiritsu", "style.css"),
+    path.join(root, "column", "style.css"),
   ].filter((f) => f.endsWith(".css"));
 
   const js = jsFiles.map((f) => readFileSync(f, "utf8")).join("\n");
@@ -403,6 +404,7 @@ async function newPage(viewport = { width: 1280, height: 900 }) {
   const css = [
     ...readdirSync(path.join(root, "css")).map((f) => path.join(root, "css", f)),
     path.join(root, "kinben-seisekiritsu", "style.css"),
+    path.join(root, "column", "style.css"),
   ]
     .filter((f) => f.endsWith(".css"))
     .map((f) => readFileSync(f, "utf8"))

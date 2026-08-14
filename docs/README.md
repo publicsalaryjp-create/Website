@@ -5,6 +5,7 @@
 | ドキュメント | 何のためのものか | いつ見る／更新する |
 |---|---|---|
 | [requirements.md](requirements.md) | 要件定義書。今アプリが何をするか（機能・計算式・データ仕様）の正式な記録 | 機能を追加・変更したとき |
+| [design-background.md](design-background.md) | デザインの背景。参考にしたデザインシステム・サイトと、CSS/HTMLコメントの書き方の方針 | デザイン・レイアウトを変更したとき |
 | [product-backlog.md](product-backlog.md) | プロダクトバックログ。やりたいこと・直したいことの一覧と優先順位 | やりたいことを思いついたとき、着手・完了したとき |
 | [definition-of-done.md](definition-of-done.md) | 開発体制の説明と、「着手してよい条件」「完了と言える条件」の基準 | スプリントを始める前・終わったとき |
 | [sprint-template.md](sprint-template.md) | スプリント（作業の区切り）の記録テンプレートと書き方 | 新しいスプリントを始めるとき |

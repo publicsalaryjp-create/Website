@@ -93,13 +93,6 @@ body {
 /* ---------------------------------------------------------------------- */
 /* 文書のタイポグラフィ（見出しスケールと縦のリズム）                     */
 /* ---------------------------------------------------------------------- */
-/*
- * digital.go.jpの実測値に合わせる。読みやすさは主にここで決まる。
- *   見出しと本文のサイズ差: H1は本文の約2.6倍、H2は約1.9倍
- *   セクション間の余白: H2の上に72px（モバイル）〜96px（デスクトップ）
- * 見出しを本文より少し大きくする程度だと階層が伝わらず、
- * 余白が足りないとセクションの切れ目が見えないため、どちらも大きく取る。
- */
 :root {
   --space-section: 72px;   /* セクション（H2）の前に置く余白 */
   --space-subsection: 40px; /* 小見出し（H3）の前に置く余白 */
@@ -194,12 +187,13 @@ button {
 /* ヘッダー                                                               */
 /* ---------------------------------------------------------------------- */
 
-/* デジタル庁サイトに倣い、ヘッダーは白地・左揃え・低い高さにする。
-   大きな色面や装飾グラデーションを置かず、ページの主役を本文にする。 */
+/* デジタル庁サイトに倣い、ヘッダーは左揃え・低い高さにする。
+   ページ地色（--color-bg）の上に置き、本文エリアと色面を揃える。
+   ナビの各リンクは白地のボタンとして、フォーム内の切替UIと同じトーンにする。 */
 .site-header {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 24px 20px 16px;
+  padding: 24px 20px 8px;
   text-align: left;
 }
 
@@ -222,7 +216,7 @@ button {
 
 @media (max-width: 480px) {
   .site-header {
-    padding: 20px 16px 12px;
+    padding: 20px 16px 6px;
   }
 
   .site-header h1 {
@@ -235,56 +229,60 @@ button {
   font-weight: 600;
 }
 
-/* ナビゲーションは塗りつぶしのボタン列をやめ、現在地だけを下線で示す
-   テキストメニューにする（色数を減らし、視線の停留を減らす）。 */
+/* ナビゲーションはラジオボタン群（.radio-group）と同じく、
+   枠線＋背景色で「押せるボタン」であることを示す。 */
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
+  gap: 8px;
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 0 20px;
-  border-bottom: 1px solid var(--color-border);
+  padding: 0 20px 16px;
 }
 
 .site-nav a {
-  position: relative;
-  padding: 10px 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-panel);
   color: var(--color-text);
   font-size: 1rem;
   font-weight: 400;
   text-decoration: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .site-nav a:hover {
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-underline-offset: calc(3 / 16 * 1rem);
+  background: var(--color-primary-light);
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 .site-nav a[aria-current="page"] {
-  color: var(--color-text);
-  font-weight: 700;
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 600;
 }
 
-/* 現在地は太字＋下のバーで示す（背景色で塗りつぶさない）。 */
-.site-nav a[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  border-bottom: 3px solid var(--color-primary);
+.site-nav a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 @media (max-width: 480px) {
   .site-nav {
-    gap: 0 16px;
-    padding: 0 16px;
+    gap: 6px;
+    padding: 0 16px 10px;
   }
 
   .site-nav a {
     font-size: 0.875rem;
+    padding: 8px 10px;
   }
 }
 
@@ -470,6 +468,12 @@ button {
   border: 1px solid var(--color-border-frame);
   border-radius: var(--radius-md);
   padding: 24px;
+}
+
+/* 入力フォーム全体を薄い青にし、俸給表バージョン選択を含む操作面をまとめる。
+   key-50（#e8f1fe）より一段白に寄せて、面の主張を弱める。 */
+.form-panel {
+  background: color-mix(in srgb, var(--color-primary-light) 45%, var(--color-panel));
 }
 
 /*
@@ -668,6 +672,16 @@ input:focus-visible {
   margin-bottom: 5px;
 }
 
+/* 俸給表バージョン選択エリア（親の .form-panel と同じ薄い青のため、
+   背景は重ねずラベル色だけを少し強調する）。 */
+.field--vintage {
+  margin: 0 0 16px;
+}
+
+.field--vintage .field-label-text {
+  color: var(--color-primary-dark);
+}
+
 .radio-group {
   display: flex;
   gap: 8px;
@@ -681,6 +695,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 9px 12px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
@@ -702,19 +717,15 @@ input:focus-visible {
   font-weight: 600;
 }
 
-/* 選択状態は枠・背景色（:has(input:checked)、上記）で示しており丸印は冗長な上、
-   ラベルが少し長いだけで折り返しの原因になっていたため、丸自体は視覚的に隠す。
-   opacity:0のまま1pxで残すことで、キーボード操作やスクリーンリーダーには通常どおり認識される。 */
 .radio-group .radio-option input[type="radio"] {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
   margin: 0;
-  padding: 0;
-  opacity: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
 }
 
-/* 上記でinput自体の既定フォーカスリングが見えなくなる分、ラベル側にフォーカスリングを出す。 */
 .radio-group .radio-option:has(input:focus-visible) {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
@@ -724,6 +735,43 @@ input:focus-visible {
   color: var(--color-muted);
   background: var(--color-subtle);
   cursor: not-allowed;
+}
+
+.radio-group .radio-option:has(input:disabled) input[type="radio"] {
+  cursor: not-allowed;
+}
+
+/* 俸給表バージョン（現行／人事院勧告反映後）:
+   選択中は青地に白文字、非選択は縁なしのグレー地にグレー文字。 */
+.radio-group--filled .radio-option {
+  border-color: transparent;
+  background: var(--color-panel);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.radio-group--filled .radio-option:hover {
+  background: var(--color-primary-light);
+  border-color: transparent;
+  color: var(--color-primary);
+}
+
+.radio-group--filled .radio-option:has(input:checked) {
+  border-color: var(--color-hero-bg);
+  background: var(--color-hero-bg);
+  color: #fff;
+  font-weight: 700;
+}
+
+.radio-group--filled .radio-option:has(input:checked) input[type="radio"] {
+  accent-color: #fff;
+}
+
+.radio-group--filled .radio-option:has(input:disabled) {
+  border-color: var(--color-border);
+  background: var(--color-subtle);
+  color: var(--color-muted);
+  opacity: 0.7;
 }
 
 .merit-grade-radio-group {
@@ -1308,8 +1356,7 @@ html {
   color: var(--color-muted);
 }
 
-/* 情報を持つフッターは、デジタル庁サイトと同様に箱で囲わず、
-   見出しと内容をグリッドで整理する。 */
+/* 情報を持つフッターは箱で囲わず、見出しと内容をグリッドで整理する。 */
 .site-footer:not(.compact-footer) {
   display: grid;
   grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr);
