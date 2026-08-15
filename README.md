@@ -1,7 +1,5 @@
 # salary-calculator
 
-[![CI](https://github.com/MTMR-code/salary-calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/MTMR-code/salary-calculator/actions/workflows/ci.yml)
-
 国家公務員（行政職俸給表(一)を想定）の給与を概算計算する静的Webサイトです。
 ビルド不要、HTML/CSS/バニラJavaScriptのみで動作します。
 
