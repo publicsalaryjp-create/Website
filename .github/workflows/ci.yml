@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -29,3 +31,11 @@ jobs:
 
       - name: Run end-to-end smoke tests
         run: npm run test:e2e
+
+      - name: Check sitemap.xml is up to date
+        run: |
+          npm run generate:sitemap
+          if ! git diff --exit-code sitemap.xml; then
+            echo "::error::sitemap.xml is out of date. Run 'npm run generate:sitemap' and commit the result."
+            exit 1
+          fi

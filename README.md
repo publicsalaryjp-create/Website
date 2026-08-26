@@ -28,6 +28,17 @@ npm test
 順に実行します。個別に実行する場合は `npm run test:data` / `npm run test:unit` / `npm run test:e2e`。
 GitHub Actions（`.github/workflows/ci.yml`）で `main` へのpushとPull Requestのたびに自動実行されます。
 
+## sitemap.xml
+
+`sitemap.xml` は手動作成ではなく、`scripts/generate-sitemap.mjs` が git管理下のHTMLページ
+（ルート直下・`kinben-seisekiritsu/`・`column/`、`column/article-template.html`を除く）を
+走査して生成します。ページを追加・削除したら次のコマンドを実行し、生成された `sitemap.xml` の
+差分をコミットしてください。
+
+```bash
+npm run generate:sitemap
+```
+
 ## 計算している項目
 
 - 俸給月額（俸給表の種類 × 職務の級 × 号俸。データ自体は行政職・公安職・教育職・医療職など19表を
