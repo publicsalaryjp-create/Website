@@ -132,6 +132,7 @@ async function newPage(viewport = { width: 1280, height: 900 }) {
         const cs = getComputedStyle(el);
         if (el.children.length > 0) return; // テキストを直接持つ要素だけ見る
         if (!el.textContent.trim()) return;
+        if (el.classList.contains("dads-u-visually-hidden")) return; // 読み上げ専用テキストは意図的に隠している
         // 固定高さで中身が溢れて隠れていないか
         const hiddenOverflow = cs.overflow === "hidden" || cs.overflowY === "hidden";
         if (hiddenOverflow && el.scrollHeight > el.clientHeight + 2) {
@@ -334,11 +335,11 @@ async function newPage(viewport = { width: 1280, height: 900 }) {
   const { readFileSync, readdirSync } = await import("node:fs");
   const jsFiles = [
     ...readdirSync(path.join(root, "js")).map((f) => path.join(root, "js", f)),
-    path.join(root, "kinben-seisekiritsu", "script.js"),
+    path.join(root, "kinben-seisekiritsu", "kinben-seisekiritsu.js"),
   ].filter((f) => f.endsWith(".js"));
   const cssFiles = [
     ...readdirSync(path.join(root, "css")).map((f) => path.join(root, "css", f)),
-    path.join(root, "kinben-seisekiritsu", "style.css"),
+    path.join(root, "kinben-seisekiritsu", "kinben-seisekiritsu.css"),
     path.join(root, "column", "style.css"),
   ].filter((f) => f.endsWith(".css"));
 
@@ -403,7 +404,7 @@ async function newPage(viewport = { width: 1280, height: 900 }) {
   const { readFileSync, readdirSync } = await import("node:fs");
   const css = [
     ...readdirSync(path.join(root, "css")).map((f) => path.join(root, "css", f)),
-    path.join(root, "kinben-seisekiritsu", "style.css"),
+    path.join(root, "kinben-seisekiritsu", "kinben-seisekiritsu.css"),
     path.join(root, "column", "style.css"),
   ]
     .filter((f) => f.endsWith(".css"))
