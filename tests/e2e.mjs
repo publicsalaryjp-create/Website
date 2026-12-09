@@ -127,6 +127,78 @@ await checkNoConsoleErrors(
   await page.close();
 }
 
+// 成績率逆算: 12月期は6月期と別の支給割合（期末128.75/100）・成績率（良好104.75/100）で逆算する
+// 算定基礎額719,280円×1.0475=勧告後の良好（勤勉753,445円）、(719,280+37,200)×1.2875=期末973,968円
+{
+  const page = await browser.newPage();
+  await page.goto(`${base}/kinben-seisekiritsu/index.html`);
+  await page.evaluate(() => localStorage.removeItem("salary-calculator:kinben-seisekiritsu"));
+  await page.reload();
+  await page.waitForTimeout(500);
+  const decemberEnabled = await page.isEnabled('input[name="payment-period"][value="december"]');
+  await page.check('input[name="payment-period"][value="december"]');
+  await page.check('input[name="staff-type"][value="general"]');
+  await page.check('input[name="regional-input-method"][value="rate"]');
+  await page.selectOption("#regional-rate", "0.2");
+  await page.fill("#dependent-base-addition", "31000");
+  await page.fill("#term-amount", "973968");
+  await page.fill("#merit-amount", "753445");
+  await page.click("button[type=submit]");
+  const rateText = await page.textContent("#result-rate");
+  const categoryText = await page.textContent("#result-category");
+  // 同じ金額を6月期として逆算すると別の率になる（期ごとに支給割合が違う）
+  await page.check('input[name="payment-period"][value="june"]');
+  await page.click("button[type=submit]");
+  const juneRateText = await page.textContent("#result-rate");
+  report(
+    "kinben-seisekiritsu: 12月期を選択でき、12月期の支給割合・成績率（良好104.75）で逆算できる",
+    decemberEnabled && rateText === "104.75" && categoryText === "良好" && juneRateText !== rateText,
+    `12月期選択可=${decemberEnabled} 成績率=${rateText} 区分=${categoryText} 6月期扱いの成績率=${juneRateText}`
+  );
+  await page.close();
+}
+
+// 成績率逆算: 計算結果の下に成績区分と成績率の範囲の表が出て、支給期・職員区分に追従し、計算後に該当区分が強調される
+{
+  const page = await browser.newPage();
+  await page.goto(`${base}/kinben-seisekiritsu/index.html`);
+  await page.evaluate(() => localStorage.removeItem("salary-calculator:kinben-seisekiritsu"));
+  await page.reload();
+  await page.waitForTimeout(500);
+  const rows = () =>
+    page.$$eval("#merit-classes-body tr", (trs) => trs.map((tr) => `${tr.children[0].textContent}:${tr.children[1].textContent}`));
+  const juneGeneral = await rows();
+  await page.check('input[name="payment-period"][value="december"]');
+  const decemberGeneral = await rows();
+  await page.selectOption("#salary-table-type", "designated");
+  const decemberDesignated = await rows();
+  await page.selectOption("#salary-table-type", "administrative_1");
+  await page.check('input[name="staff-type"][value="general"]');
+  await page.check('input[name="regional-input-method"][value="rate"]');
+  await page.selectOption("#regional-rate", "0.2");
+  await page.fill("#dependent-base-addition", "31000");
+  await page.fill("#term-amount", "973968");
+  await page.fill("#merit-amount", "753445");
+  await page.click("button[type=submit]");
+  const matched = await page.$$eval("#merit-classes-body tr.is-matched", (trs) => trs.map((tr) => tr.dataset.category));
+  await page.check('input[name="payment-period"][value="june"]');
+  const matchedAfterSwitch = await page.$$eval("#merit-classes-body tr.is-matched", (trs) => trs.length);
+  const below = await page.evaluate(
+    () => document.getElementById("result-card").compareDocumentPosition(document.querySelector(".merit-classes")) & Node.DOCUMENT_POSITION_FOLLOWING
+  );
+  report(
+    "kinben-seisekiritsu: 計算結果の下に成績区分・成績率の範囲の表があり、期・職員区分に追従し、計算後に該当区分が強調される",
+    below &&
+      juneGeneral.join("|") === "特に優秀:125.25%以上318.75%以下|優秀:113.75%以上125.25%未満|良好:102.25%|良好でない:93.75%以下" &&
+      decemberGeneral.join("|") === "特に優秀:127.75%以上326.25%以下|優秀:116.25%以上127.75%未満|良好:104.75%|良好でない:96.25%以下" &&
+      decemberDesignated.join("|") === "特に優秀:該当なし|優秀:117.50%以上220.00%以下|良好:104.00%|良好でない:95.50%以下" &&
+      matched.join() === "良好" &&
+      matchedAfterSwitch === 0,
+    `結果の下=${!!below} 6月一般=${juneGeneral} 12月一般=${decemberGeneral} 12月指定職=${decemberDesignated} 強調=${matched} 切替後の強調数=${matchedAfterSwitch}`
+  );
+  await page.close();
+}
+
 // 成績率逆算: 入力内容をブラウザ内に保存し、再読み込み後に復元する
 {
   const page = await browser.newPage();

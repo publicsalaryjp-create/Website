@@ -1,10 +1,19 @@
 (function () {
   "use strict";
 
+  // 出典: 人事院「国家公務員の諸手当の概要」（令和8年11月現在）の期別支給割合・成績率（令和8年度）。
+  // 6月期と12月期で値が異なるため、支給期ごとに保持する。
   const TERM_MONTHS = {
-    general: 1.2625,
-    senior_manager: 1.0625,
-    designated: 0.675,
+    june: {
+      general: 1.2625,
+      senior_manager: 1.0625,
+      designated: 0.675,
+    },
+    december: {
+      general: 1.2875,
+      senior_manager: 1.0875,
+      designated: 0.7,
+    },
   };
   const form = document.getElementById("merit-rate-form");
   const salaryTableInput = document.getElementById("salary-table-type");
@@ -23,9 +32,16 @@
   const STORAGE_KEY = "salary-calculator:kinben-seisekiritsu";
 
   const MERIT_CATEGORIES = {
-    general: { notGoodMax: 93.75, good: 102.25, excellentMin: 113.75, excellentPlusMin: 125.25, max: 318.75 },
-    senior_manager: { notGoodMax: 112.75, good: 122.25, excellentMin: 134.75, excellentPlusMin: 149.25, max: 378.75 },
-    designated: { notGoodMax: 93, good: 101.5, excellentMin: 115, excellentPlusMin: null, max: 215 },
+    june: {
+      general: { notGoodMax: 93.75, good: 102.25, excellentMin: 113.75, excellentPlusMin: 125.25, max: 318.75 },
+      senior_manager: { notGoodMax: 112.75, good: 122.25, excellentMin: 134.75, excellentPlusMin: 149.25, max: 378.75 },
+      designated: { notGoodMax: 93, good: 101.5, excellentMin: 115, excellentPlusMin: null, max: 215 },
+    },
+    december: {
+      general: { notGoodMax: 96.25, good: 104.75, excellentMin: 116.25, excellentPlusMin: 127.75, max: 326.25 },
+      senior_manager: { notGoodMax: 115.25, good: 124.75, excellentMin: 137.25, excellentPlusMin: 151.75, max: 386.25 },
+      designated: { notGoodMax: 95.5, good: 104, excellentMin: 117.5, excellentPlusMin: null, max: 220 },
+    },
   };
 
   function parseAmount(value) {
@@ -100,8 +116,75 @@
     if (error) error.textContent = message;
   }
 
-  function classifyMeritRate(rate, staffType) {
-    const category = MERIT_CATEGORIES[staffType];
+  const PERIOD_LABELS = { june: "2026年6月期", december: "2026年12月期" };
+  const STAFF_TYPE_LABELS = {
+    general: "一般職員",
+    senior_manager: "特定管理職員（本府省課長等）",
+    designated: "指定職職員",
+  };
+  const meritClassesScope = document.getElementById("merit-classes-scope");
+  const meritClassesBody = document.getElementById("merit-classes-body");
+
+  /** 現在の入力条件（俸給表・職員区分）に対応する職員区分のキーを返す。 */
+  function currentStaffType() {
+    return salaryTableInput.value === "designated" ? "designated" : form.elements["staff-type"].value;
+  }
+
+  /** 成績率を計算結果と同じ「102.25%」の形式にする（小数第2位まで固定）。 */
+  function formatRatio(value) {
+    return `${value.toFixed(2)}%`;
+  }
+
+  /** 選択中の支給期・職員区分の成績区分と成績率の範囲を表に描画する。 */
+  function renderMeritClasses() {
+    const period = form.elements["payment-period"].value;
+    const staffType = currentStaffType();
+    const category = MERIT_CATEGORIES[period][staffType];
+    const hasExcellentPlus = category.excellentPlusMin !== null;
+    const rows = [
+      [
+        "特に優秀",
+        hasExcellentPlus
+          ? `${formatRatio(category.excellentPlusMin)}以上${formatRatio(category.max)}以下`
+          : "該当なし",
+      ],
+      [
+        "優秀",
+        hasExcellentPlus
+          ? `${formatRatio(category.excellentMin)}以上${formatRatio(category.excellentPlusMin)}未満`
+          : `${formatRatio(category.excellentMin)}以上${formatRatio(category.max)}以下`,
+      ],
+      ["良好", formatRatio(category.good)],
+      ["良好でない", `${formatRatio(category.notGoodMax)}以下`],
+    ];
+    meritClassesScope.textContent = `${PERIOD_LABELS[period]}・${STAFF_TYPE_LABELS[staffType]}の場合（令和8年度）`;
+    meritClassesBody.replaceChildren(
+      ...rows.map(([name, range]) => {
+        const tr = document.createElement("tr");
+        tr.dataset.category = name;
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = name;
+        const td = document.createElement("td");
+        td.textContent = range;
+        tr.append(th, td);
+        return tr;
+      })
+    );
+  }
+
+  /** 計算結果の区分に該当する行を強調する（該当なし・特定できない場合は何も強調しない）。 */
+  function highlightMeritClass(categoryName) {
+    meritClassesBody.querySelectorAll("tr").forEach((tr) => {
+      const matched = tr.dataset.category === categoryName;
+      tr.classList.toggle("is-matched", matched);
+      if (matched) tr.setAttribute("aria-current", "true");
+      else tr.removeAttribute("aria-current");
+    });
+  }
+
+  function classifyMeritRate(rate, staffType, period) {
+    const category = MERIT_CATEGORIES[period][staffType];
     const rounded = Number(rate.toFixed(2));
     if (rounded > category.max) return "基準上限を超過";
     if (category.excellentPlusMin !== null && rounded >= category.excellentPlusMin) return "特に優秀";
@@ -181,7 +264,8 @@
     const staffType = salaryTableInput.value === "designated"
       ? "designated"
       : form.elements["staff-type"].value;
-    const termMonths = TERM_MONTHS[staffType];
+    const period = form.elements["payment-period"].value;
+    const termMonths = TERM_MONTHS[period][staffType];
     const estimatedTermBase = termAmount / termMonths;
     const dependentRegionalAllowance = Math.floor(dependentAllowance * regionalRate);
     const dependentBaseAddition = dependentAllowance + dependentRegionalAllowance;
@@ -193,7 +277,9 @@
     const meritRate = (meritAmount / estimatedMeritBase) * 100;
 
     document.getElementById("result-rate").textContent = meritRate.toFixed(2);
-    document.getElementById("result-category").textContent = classifyMeritRate(meritRate, staffType);
+    const categoryName = classifyMeritRate(meritRate, staffType, period);
+    document.getElementById("result-category").textContent = categoryName;
+    highlightMeritClass(categoryName);
     document.getElementById("result-base").textContent = `${Math.round(estimatedMeritBase).toLocaleString("ja-JP")}円`;
     document.getElementById("result-formula").textContent =
       `${meritAmount.toLocaleString("ja-JP")}円 ÷ (${termAmount.toLocaleString("ja-JP")}円 ÷ ${termMonths}月 − ${dependentAllowance.toLocaleString("ja-JP")}円 − ${dependentRegionalAllowance.toLocaleString("ja-JP")}円)`;
@@ -210,6 +296,7 @@
   function resetResult() {
     emptyResult.hidden = false;
     calculatedResult.hidden = true;
+    renderMeritClasses();
   }
 
   salaryTableInput.addEventListener("change", () => {
@@ -260,6 +347,7 @@
   restoreFormState();
   updateRegionalInputMethod();
   updateRegionalRateStatus();
+  renderMeritClasses();
 
   form.addEventListener("submit", calculate);
 })();

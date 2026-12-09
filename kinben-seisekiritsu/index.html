@@ -54,11 +54,11 @@
               <span><strong>2026年6月期</strong></span>
             </label>
             <label>
-              <input type="radio" name="payment-period" value="december" disabled>
+              <input type="radio" name="payment-period" value="december">
               <span><strong>2026年12月期</strong></span>
             </label>
           </div>
-          <p class="hint">12月期はまだ選択できません。</p>
+          <p class="hint">6月期、12月期とも、実際の支給金額を入力してください。</p>
         </fieldset>
 
         <div class="amount-field">
@@ -153,7 +153,6 @@
       <div id="calculated-result" hidden>
         <p class="result-label">推定される成績率</p>
         <p class="rate-result"><strong id="result-rate">—</strong><span>%</span></p>
-        <p class="result-caption">100分率（1回あたり）</p>
         <div class="category-result">
           <span>推定成績区分</span>
           <strong id="result-category">—</strong>
@@ -165,6 +164,19 @@
           </div>
           <p id="result-formula">—</p>
         </div>
+      </div>
+    </section>
+
+    <section class="merit-classes" aria-labelledby="merit-classes-heading">
+      <h3 class="form-category-heading" id="merit-classes-heading">成績区分と成績率の範囲</h3>
+      <p class="hint" id="merit-classes-scope"></p>
+      <div class="merit-table-wrap">
+        <table class="merit-table" aria-labelledby="merit-classes-heading">
+          <thead>
+            <tr><th scope="col">成績区分</th><th scope="col">成績率</th></tr>
+          </thead>
+          <tbody id="merit-classes-body"></tbody>
+        </table>
       </div>
     </section>
     </section>
