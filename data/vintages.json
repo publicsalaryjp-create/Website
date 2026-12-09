@@ -3,7 +3,7 @@
   "vintages": [
     {
       "key": "current",
-      "label": "現行",
+      "label": "人事院勧告反映前",
       "file": "salary-tables-r8.json",
       "allowanceFile": "allowance-rates-r8.json",
       "effectiveDate": "2026-04-01",

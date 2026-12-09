@@ -65,7 +65,7 @@ let SALARY_CATALOG_SOURCE_NOTE = "";
 
 // 俸給表のバージョン（現行／人事院勧告後など）一覧。data/vintages.json から読み込む。
 const FALLBACK_VINTAGES = [
-  { key: "current", label: "現行", file: "salary-tables-r8.json", effectiveDate: null, available: true },
+  { key: "current", label: "人事院勧告反映前", file: "salary-tables-r8.json", effectiveDate: null, available: true },
 ];
 let SALARY_VINTAGES = FALLBACK_VINTAGES;
 let CURRENT_VINTAGE_KEY = "current";

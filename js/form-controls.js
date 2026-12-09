@@ -116,7 +116,7 @@ function updateVintageNote(noteId) {
   if (!note) return;
   const vintage = getVintage(CURRENT_VINTAGE_KEY);
   if (vintage && !vintage.available) {
-    note.textContent = "このバージョンのデータはまだ登録されていません。現行の俸給表で計算しています。";
+    note.textContent = "このバージョンのデータはまだ登録されていません。人事院勧告反映前の俸給表で計算しています。";
   } else if (vintage && vintage.note) {
     note.textContent = vintage.note;
   } else {
