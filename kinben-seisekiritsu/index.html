@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../css/style.css?v=20260811-30">
   <link rel="stylesheet" href="../css/dads-components.css?v=20260811-1">
   <link rel="stylesheet" href="../css/subpage.css?v=20261012-1">
-  <link rel="stylesheet" href="kinben-seisekiritsu.css?v=20261012-1">
+  <link rel="stylesheet" href="kinben-seisekiritsu.css?v=20261213-10">
 </head>
 <body>
   <header class="site-header tool-header" id="page-top">
@@ -59,6 +59,25 @@
             </label>
           </div>
           <p class="hint">6月期、12月期とも、実際の支給金額を入力してください。</p>
+        </fieldset>
+
+        <fieldset class="staff-type-field revision-field" id="revision-field" hidden>
+          <legend>12月期の支給額の計算基準</legend>
+          <p class="hint">人事院勧告を反映した給与法改正により、12月期は支給割合が引き上げられました。ただし、所属先によっては改定前の金額で支給し、後日差額を支給する場合があります。そこで、入力する金額が改定前・改定後のどちらで計算されているかを選んでください。</p>
+          <div class="staff-type-options revision-basis-options">
+            <label>
+              <input type="radio" name="revision-basis" value="before">
+              <span><strong>改定前</strong></span>
+            </label>
+            <label>
+              <input type="radio" name="revision-basis" value="after">
+              <span><strong>改定後</strong></span>
+            </label>
+            <label>
+              <input type="radio" name="revision-basis" value="unknown" checked>
+              <span><strong>わからない</strong><small>両方で計算し、当てはまる方を示します</small></span>
+            </label>
+          </div>
         </fieldset>
 
         <div class="amount-field">
@@ -157,13 +176,12 @@
           <span>推定成績区分</span>
           <strong id="result-category">—</strong>
         </div>
-        <div class="calculation-detail">
-          <div>
-            <span>推定勤勉手当算定基礎額</span>
-            <strong id="result-base">—</strong>
-          </div>
-          <p id="result-formula">—</p>
-        </div>
+        <div class="revision-comparison" id="revision-comparison" hidden></div>
+        <details class="calculation-detail">
+          <summary class="calculation-detail__title">計算の内訳を見る</summary>
+          <table class="calculation-steps" id="calculation-steps"></table>
+          <p class="calculation-detail__note">期末手当基礎額 ＝ 期末手当 ÷ 期別支給割合、成績率 ＝ 勤勉手当 ÷ 勤勉手当基礎額</p>
+        </details>
       </div>
     </section>
 
@@ -172,9 +190,7 @@
       <p class="hint" id="merit-classes-scope"></p>
       <div class="merit-table-wrap">
         <table class="merit-table" aria-labelledby="merit-classes-heading">
-          <thead>
-            <tr><th scope="col">成績区分</th><th scope="col">成績率</th></tr>
-          </thead>
+          <thead id="merit-classes-head"></thead>
           <tbody id="merit-classes-body"></tbody>
         </table>
       </div>
@@ -315,6 +331,6 @@
   </nav>
 
   <script src="../js/regional-allowance-locations.js"></script>
-  <script src="kinben-seisekiritsu.js?v=20261012-1"></script>
+  <script src="kinben-seisekiritsu.js?v=20261213-12"></script>
 </body>
 </html>

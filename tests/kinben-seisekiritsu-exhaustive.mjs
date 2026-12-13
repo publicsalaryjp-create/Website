@@ -123,14 +123,28 @@ function expected(c) {
   const baseTie = baseTwice % (2n * M) === 0n;
   const qn = Number(q);
   const months = Number(M) / 10000;
+  // 内訳の期末手当基礎額（期末手当 ÷ 期別支給割合、円の四捨五入）
+  const termBaseTwice = 2n * T * 10000n + M;
+  const termBase = termBaseTwice / (2n * M);
+  const termBaseTie = termBaseTwice % (2n * M) === 0n;
   return {
     err,
     shown: true,
-    ambiguous: tie || baseTie,
+    ambiguous: tie || baseTie || termBaseTie,
     rate: fmtHundredths(qn),
     cat: classify(c.period, type, qn),
     base: `${fmtYen(base)}円`,
-    formula: `${fmtYen(merit)}円 ÷ (${fmtYen(term)}円 ÷ ${months}月 − ${fmtYen(dep)}円 − ${fmtYen(dr)}円)`,
+    // 計算の内訳の表（行見出し:値 を | でつないだもの）
+    formula: [
+      `期末手当:${fmtYen(term)}円`,
+      `期別支給割合:${months}`,
+      `期末手当基礎額（推定）:${fmtYen(termBase)}円`,
+      `扶養手当:−${fmtYen(dep)}円`,
+      `扶養手当に係る地域手当:−${fmtYen(dr)}円`,
+      `勤勉手当基礎額（推定）:${fmtYen(base)}円`,
+      `勤勉手当:${fmtYen(merit)}円`,
+      `成績率:${fmtHundredths(qn)}%`,
+    ].join("|"),
     q: qn,
   };
 }
@@ -197,6 +211,10 @@ const INSTALL = () => {
   const $ = (id) => document.getElementById(id);
   window.__fast = (c) => {
     form.querySelector(`input[name="payment-period"][value="${c.period}"]`).checked = true;
+    // オラクルは12月期を改定後の値で持つため、改定前後の選択は「改定後」に固定する
+    // （E. 回帰の旧実装にはこの選択肢がないため、ある場合だけ設定する）
+    const revisionAfter = form.querySelector('input[name="revision-basis"][value="after"]');
+    if (revisionAfter) revisionAfter.checked = true;
     $("salary-table-type").value = c.table;
     form.querySelector(`input[name="staff-type"][value="${c.staff}"]`).checked = true;
     $("regional-rate").value = String(c.rate);
@@ -215,8 +233,13 @@ const INSTALL = () => {
       err: { term: $("term-error").textContent, merit: $("merit-error").textContent, dep: $("dependent-base-error").textContent },
       rate: $("result-rate").textContent,
       cat: $("result-category").textContent,
-      base: $("result-base").textContent,
-      formula: $("result-formula").textContent,
+      base: $("result-base") ? $("result-base").textContent : "",
+      // 旧実装（E. 回帰）には内訳の表がないため、旧来の計算式の要素で代用する
+      formula: $("calculation-steps")
+        ? [...$("calculation-steps").querySelectorAll("tbody tr")]
+            .map((tr) => `${tr.querySelector("th").textContent}:${[...tr.querySelectorAll("td")].map((td) => td.textContent).join("/")}`)
+            .join("|")
+        : $("result-formula").textContent,
       selectOk: $("regional-rate").value === String(c.rate),
     };
   };
@@ -481,6 +504,7 @@ const randomSet = randomCases(RANDOM_N, 20261210);
   for (let i = 0; i < N; i++) {
     const c = randomCases(1, 1000 + i)[0];
     await page.check(`input[name="payment-period"][value="${c.period}"]`);
+    if (c.period === "december") await page.check('input[name="revision-basis"][value="after"]');
     await page.selectOption("#salary-table-type", c.table);
     if (c.table === "administrative_1") await page.check(`input[name="staff-type"][value="${c.staff}"]`);
     await page.check('input[name="regional-input-method"][value="rate"]');
@@ -500,7 +524,11 @@ const randomSet = randomCases(RANDOM_N, 20261210);
       rate: await page.textContent("#result-rate"),
       cat: await page.textContent("#result-category"),
       base: await page.textContent("#result-base"),
-      formula: await page.textContent("#result-formula"),
+      formula: await page.$$eval("#calculation-steps tbody tr", (trs) =>
+        trs
+          .map((tr) => `${tr.querySelector("th").textContent}:${[...tr.querySelectorAll("td")].map((td) => td.textContent).join("/")}`)
+          .join("|")
+      ),
     };
     const want = expected(c);
     total++;
@@ -532,6 +560,7 @@ const randomSet = randomCases(RANDOM_N, 20261210);
     for (const [table, staff] of [["administrative_1", "general"], ["administrative_1", "senior_manager"], ["designated", "senior_manager"]]) {
       const page = await openPage();
       await page.check(`input[name="payment-period"][value="${period}"]`);
+      if (period === "december") await page.check('input[name="revision-basis"][value="after"]');
       await page.selectOption("#salary-table-type", table);
       if (table === "administrative_1") await page.check(`input[name="staff-type"][value="${staff}"]`);
       await page.check('input[name="regional-input-method"][value="rate"]');
@@ -734,7 +763,8 @@ if (REF) {
   const set = [...juneRandom, ...juneSweep, ...juneForward];
   const [oldRes, newRes] = [await runChunked(oldPage, set), await runChunked(mainPage, set)];
   const mismatches = [];
-  const keys = ["shown", "rate", "cat", "base", "formula"];
+  // 計算式は内訳表示に作り替えたため、旧実装との比較対象から外す
+  const keys = ["shown", "rate", "cat", "base"];
   for (let i = 0; i < set.length; i++) {
     const o = oldRes[i];
     const n = newRes[i];

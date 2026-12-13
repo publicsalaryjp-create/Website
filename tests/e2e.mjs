@@ -127,6 +127,60 @@ await checkNoConsoleErrors(
   await page.close();
 }
 
+// 成績率逆算: 12月期で改定前後が「わからない」場合、両方で計算して成績区分に当てはまる方を選ぶ
+// 算定基礎額400,000円・扶養手当なし・非支給地。改定前の良好は期末505,000円（×1.2625）・勤勉409,000円（×1.0225）
+{
+  const page = await browser.newPage();
+  await page.goto(`${base}/kinben-seisekiritsu/index.html`);
+  await page.evaluate(() => localStorage.removeItem("salary-calculator:kinben-seisekiritsu"));
+  await page.reload();
+  await page.waitForTimeout(500);
+  const hiddenAtJune = await page.isHidden("#revision-field");
+  await page.check('input[name="payment-period"][value="december"]');
+  const shownAtDecember = await page.isVisible("#revision-field");
+  const unknownDefault = await page.isChecked('input[name="revision-basis"][value="unknown"]');
+  await page.check('input[name="staff-type"][value="general"]');
+  await page.check('input[name="regional-input-method"][value="rate"]');
+  await page.selectOption("#regional-rate", "0");
+  await page.fill("#dependent-base-addition", "0");
+  const run = async (term, merit) => {
+    await page.fill("#term-amount", term);
+    await page.fill("#merit-amount", merit);
+    await page.click("button[type=submit]");
+    return {
+      rate: await page.textContent("#result-rate"),
+      category: await page.textContent("#result-category"),
+      comparison: (await page.isVisible("#revision-comparison")) ? await page.textContent("#revision-comparison") : "",
+      tips: await page.$$eval(".revision-comparison__tips li", (lis) => lis.length),
+      stepHeaders: await page.$$eval("#calculation-steps thead th", (ths) => ths.map((th) => th.textContent).join("/")),
+      stepMonths: await page.$$eval("#calculation-steps tbody tr", (trs) => {
+        const row = trs.find((tr) => tr.querySelector("th").textContent === "期別支給割合");
+        return [...row.querySelectorAll("td")].map((td) => td.textContent).join("/");
+      }),
+    };
+  };
+  const before = await run("505000", "409000");
+  const after = await run("515000", "419000");
+  const ambiguous = await run("505000", "480000");
+  const unmatched = await run("505000", "396000");
+  await page.check('input[name="revision-basis"][value="after"]');
+  const forcedAfter = await run("505000", "409000");
+  report(
+    "kinben-seisekiritsu: 12月期で改定前後が「わからない」場合、成績区分に当てはまる方（改定前102.25・改定後104.75）を選び、両方の結果を示す",
+    hiddenAtJune && shownAtDecember && unknownDefault &&
+      before.rate === "102.25" && before.category === "良好" && before.comparison.includes("改定前の金額で支給された可能性が高い") &&
+      after.rate === "104.75" && after.category === "良好" && after.comparison.includes("改定後の金額で支給された可能性が高い") &&
+      ambiguous.comparison.includes("どちらの金額で支給されたかは機械的に判定できません") && ambiguous.tips === 2 &&
+      unmatched.comparison.includes("当てはまる成績区分がありません") && unmatched.tips === 0 &&
+      before.tips === 0 && after.tips === 0 &&
+      before.stepHeaders === "項目/改定前/改定後" && before.stepMonths === "1.2625/1.2875" && unmatched.stepMonths === "1.2625/1.2875" &&
+      forcedAfter.stepHeaders === "" && forcedAfter.stepMonths === "1.2875" &&
+      forcedAfter.rate === "104.27" && forcedAfter.category === "区分を特定できません" && forcedAfter.comparison === "",
+    `6月期で非表示=${hiddenAtJune} 12月期で表示=${shownAtDecember} 初期値わからない=${unknownDefault} 改定前=${JSON.stringify(before)} 改定後=${JSON.stringify(after)} 判定不能=${ambiguous.comparison.slice(0, 40)}(箇条書き${ambiguous.tips}件) 該当なし=${unmatched.comparison.slice(0, 40)}(箇条書き${unmatched.tips}件) 内訳見出し=${before.stepHeaders} 内訳の支給割合=${before.stepMonths} 改定後指定の内訳=${forcedAfter.stepHeaders}|${forcedAfter.stepMonths} 改定後指定=${JSON.stringify(forcedAfter)}`
+  );
+  await page.close();
+}
+
 // 成績率逆算: 12月期は6月期と別の支給割合（期末128.75/100）・成績率（良好104.75/100）で逆算する
 // 算定基礎額719,280円×1.0475=勧告後の良好（勤勉753,445円）、(719,280+37,200)×1.2875=期末973,968円
 {
@@ -137,6 +191,7 @@ await checkNoConsoleErrors(
   await page.waitForTimeout(500);
   const decemberEnabled = await page.isEnabled('input[name="payment-period"][value="december"]');
   await page.check('input[name="payment-period"][value="december"]');
+  await page.check('input[name="revision-basis"][value="after"]');
   await page.check('input[name="staff-type"][value="general"]');
   await page.check('input[name="regional-input-method"][value="rate"]');
   await page.selectOption("#regional-rate", "0.2");
@@ -166,10 +221,15 @@ await checkNoConsoleErrors(
   await page.reload();
   await page.waitForTimeout(500);
   const rows = () =>
-    page.$$eval("#merit-classes-body tr", (trs) => trs.map((tr) => `${tr.children[0].textContent}:${tr.children[1].textContent}`));
+    page.$$eval("#merit-classes-body tr", (trs) =>
+      trs.map((tr) => `${tr.children[0].textContent}:${[...tr.querySelectorAll("td")].map((td) => td.textContent).join("/")}`)
+    );
+  const headers = () => page.$$eval("#merit-classes-head th", (ths) => ths.map((th) => th.textContent).join("/"));
   const juneGeneral = await rows();
+  const juneHeaders = await headers();
   await page.check('input[name="payment-period"][value="december"]');
   const decemberGeneral = await rows();
+  const decemberHeaders = await headers();
   await page.selectOption("#salary-table-type", "designated");
   const decemberDesignated = await rows();
   await page.selectOption("#salary-table-type", "administrative_1");
@@ -180,7 +240,10 @@ await checkNoConsoleErrors(
   await page.fill("#term-amount", "973968");
   await page.fill("#merit-amount", "753445");
   await page.click("button[type=submit]");
+  await page.check('input[name="revision-basis"][value="after"]');
+  await page.click("button[type=submit]");
   const matched = await page.$$eval("#merit-classes-body tr.is-matched", (trs) => trs.map((tr) => tr.dataset.category));
+  const matchedCells = await page.$$eval("#merit-classes-body td.is-matched", (tds) => tds.map((td) => td.dataset.period));
   await page.check('input[name="payment-period"][value="june"]');
   const matchedAfterSwitch = await page.$$eval("#merit-classes-body tr.is-matched", (trs) => trs.length);
   const below = await page.evaluate(
@@ -189,12 +252,15 @@ await checkNoConsoleErrors(
   report(
     "kinben-seisekiritsu: 計算結果の下に成績区分・成績率の範囲の表があり、期・職員区分に追従し、計算後に該当区分が強調される",
     below &&
+      juneHeaders === "成績区分/成績率" &&
+      decemberHeaders === "成績区分/改定前/改定後" &&
       juneGeneral.join("|") === "特に優秀:125.25%以上318.75%以下|優秀:113.75%以上125.25%未満|良好:102.25%|良好でない:93.75%以下" &&
-      decemberGeneral.join("|") === "特に優秀:127.75%以上326.25%以下|優秀:116.25%以上127.75%未満|良好:104.75%|良好でない:96.25%以下" &&
-      decemberDesignated.join("|") === "特に優秀:該当なし|優秀:117.50%以上220.00%以下|良好:104.00%|良好でない:95.50%以下" &&
+      decemberGeneral.join("|") === "特に優秀:125.25%以上318.75%以下/127.75%以上326.25%以下|優秀:113.75%以上125.25%未満/116.25%以上127.75%未満|良好:102.25%/104.75%|良好でない:93.75%以下/96.25%以下" &&
+      decemberDesignated.join("|") === "特に優秀:該当なし/該当なし|優秀:115.00%以上215.00%以下/117.50%以上220.00%以下|良好:101.50%/104.00%|良好でない:93.00%以下/95.50%以下" &&
       matched.join() === "良好" &&
+      matchedCells.join() === "december" &&
       matchedAfterSwitch === 0,
-    `結果の下=${!!below} 6月一般=${juneGeneral} 12月一般=${decemberGeneral} 12月指定職=${decemberDesignated} 強調=${matched} 切替後の強調数=${matchedAfterSwitch}`
+    `結果の下=${!!below} 見出し(6月)=${juneHeaders} 見出し(12月)=${decemberHeaders} 6月一般=${juneGeneral} 12月一般=${decemberGeneral} 12月指定職=${decemberDesignated} 強調=${matched} 強調セル=${matchedCells} 切替後の強調数=${matchedAfterSwitch}`
   );
   await page.close();
 }
