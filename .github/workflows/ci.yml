@@ -7,7 +7,8 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # ubuntu-latest（26.04）はPlaywright 1.56.1が未対応のため、対応しているバージョンに固定する
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
